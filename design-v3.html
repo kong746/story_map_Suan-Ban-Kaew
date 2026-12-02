@@ -351,7 +351,7 @@ body{margin:0;background:var(--desk);color:var(--ink);font:400 15px/1.65 var(--f
 
 <script src="data.js"></script>
 <script>
-(function(){
+BK_READY.then(function(){
   const K = 111320 * Math.cos(12.663 * Math.PI/180), KL = 110540;
   const dist = (a,b) => { const dx=(b[1]-a[1])*K, dy=(b[0]-a[0])*KL; return Math.hypot(dx,dy); };
   const len = pts => pts.slice(1).reduce((s,p,i)=>s+dist(pts[i],p),0);
@@ -515,7 +515,7 @@ body{margin:0;background:var(--desk);color:var(--ink);font:400 15px/1.65 var(--f
       <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[i]}</svg>
       <small>${i+1} · ${short[i]}</small>
     </div>`).join('');
-})();
+});
 </script>
 </body>
 </html>

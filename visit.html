@@ -68,17 +68,15 @@
   <a class="btn btn-ghost tw-w-full" id="navBtn" target="_blank" rel="noopener"><span data-icon="pin" data-size="18"></span><span data-i18n="navGate"></span></a>
 </main>
 
-<script src="data.js"></script>
-<script src="i18n.js"></script>
-<script src="common.js"></script>
+<script src="data.js" data-load="i18n.js common.js"></script>
 <script>
-(function(){
+BK_READY.then(function(){
   $$("[data-icon]").forEach(el => el.innerHTML = icon(el.dataset.icon, +(el.dataset.size || 22)));
   mountLangSwitch();
   $("#navBtn").href = VISIT.mapsUrl;
   if (!VISIT.sample) $("#sampleNote").remove();
 
-  const FAC = [["wc","pink"],["park","pink"],["water","pink"],["bench","moss"],["access","moss"],["photo","moss"]];
+  const FAC = [["wc","pink"],["park","pink"],["access","moss"],["photo","moss"]];
   const toMin = s => { const [h,m] = s.split(":").map(Number); return h*60+m; };
 
   function renderOpen(){
@@ -115,7 +113,7 @@
   onLang(() => { document.title = t("planTitle") + " · " + pick(SITE.title); renderOpen(); renderFac(); renderGroup(); });
   applyI18n();
   setInterval(renderOpen, 60000);
-})();
+});
 </script>
 </body>
 </html>

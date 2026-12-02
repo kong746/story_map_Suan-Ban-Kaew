@@ -1,0 +1,47 @@
+{
+  "site": {
+    "title": {
+      "th": "เส้นทางสู่สวนบ้านแก้ว",
+      "en": "The Path to Suan Ban Kaew",
+      "zh": "班盖花园漫步之路"
+    }
+  },
+  "config": {
+    "walkSpeedKmh": 4.5,
+    "kcalPerKm": 65,
+    "arriveRadius": 10,
+    "guideShowMeters": 50,
+    "offRouteMeters": 40,
+    "maxAccuracy": 35,
+    "farFromStart": 1500,
+    "simSpeedup": 6
+  },
+  "entry": {
+    "lat": 12.660036,
+    "lng": 102.093498,
+    "title": {
+      "th": "ประตู 1 · ทางเข้า / ที่จอดรถ",
+      "en": "Gate 1 · entrance / parking",
+      "zh": "1号门 · 入口 / 停车"
+    },
+    "text": {
+      "th": "จอดรถที่ประตู 1 ฝั่งตะวันตกของมหาวิทยาลัยราชภัฏรำไพพรรณี แล้วเดินตามเส้นนำทางไปที่วัง",
+      "en": "Park at Gate 1 on the west side of Rambhai Barni Rajabhat University, then follow the guide line to the palace.",
+      "zh": "在兰派芭妮皇家大学西侧1号门停车，然后沿导航线步行前往宫殿。"
+    }
+  },
+  "start": {
+    "lat": 12.663668,
+    "lng": 102.096166,
+    "title": {
+      "th": "ที่จอดรถ · จุดเริ่มทัวร์",
+      "en": "Parking · tour start",
+      "zh": "停车场 · 导览起点"
+    },
+    "text": {
+      "th": "จอดรถตรงนี้ แล้วเดินชมจุดไหนก่อนก็ได้ ถึงจุดไหนก็ได้ตราจุดนั้น หรือให้แอปแนะนำจุดที่ใกล้ที่สุดให้",
+      "en": "Park here, then visit the stops in any order — each one you reach gets a stamp, or let the app suggest the nearest.",
+      "zh": "在这里停车，然后按任意顺序参观，到达即得印章，也可以让应用推荐最近的站点。"
+    }
+  }
+}

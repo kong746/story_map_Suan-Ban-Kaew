@@ -41,7 +41,7 @@
         <div class="tw-flex tw-flex-wrap tw-gap-2 tw-mb-5">
           <span class="chip"><span data-icon="pin" data-size="15"></span><b id="mStops"></b> <span data-i18n="statStops"></span></span>
           <span class="chip"><b id="mKm"></b> <span data-i18n="statKm"></span></span>
-          <span class="chip pink"><span data-icon="clock" data-size="15"></span><b id="mMin"></b> <span data-i18n="statMin"></span></span>
+          <span class="chip pink"><span data-icon="flame" data-size="15"></span><b id="mKcal"></b> <span data-i18n="statKcal"></span></span>
         </div>
         <a class="btn btn-forest tw-w-full sm:tw-w-auto sm:tw-px-10" href="walk.html" data-keep-lang><span data-i18n="ctaStart"></span></a>
         <div class="tw-mt-2"><a class="btn-text tw-inline-block" href="#stops" data-i18n="ctaStops"></a></div>
@@ -123,18 +123,16 @@
   .tip-check { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--moss-soft); color: var(--forest); }
 </style>
 
-<script src="data.js"></script>
-<script src="i18n.js"></script>
-<script src="common.js"></script>
+<script src="data.js" data-load="i18n.js common.js"></script>
 <script>
-(function(){
+BK_READY.then(function(){
   $$("[data-icon]").forEach(el => el.innerHTML = icon(el.dataset.icon, +(el.dataset.size || 24)));
   mountLangSwitch();
 
   function renderTimeline(){
     $("#timeline").innerHTML = STOPS.map((s,i) => {
       const last = i === STOPS.length - 1;
-      const sub = i === 0 ? t("tourStart") : `${fmtDist(s.tourAlong)} ${t("fromStart")}${last ? " · " + t("destination") : ""}`;
+      const sub = `${fmtDist(s.tourAlong)} ${t("fromStart")}${last ? " · " + t("destination") : ""}`;
       return `<li>
         <div class="rail"><span class="num ${i === 0 ? "cur" : ""}">${i+1}</span></div>
         <a class="stop-card" href="walk.html?stop=${i}&lang=${lang}">
@@ -158,14 +156,14 @@
   }
   function renderStats(){
     $("#mKm").textContent = (TOTAL/1000).toFixed(2);
-    $("#mMin").textContent = "~" + Math.round(TOTAL / (CONFIG.walkSpeedKmh*1000/60));
+    $("#mKcal").textContent = "~" + Math.round(TOTAL/1000*CONFIG.kcalPerKm);
     $("#mStops").textContent = STOPS.length;
   }
   $("#coverArt").innerHTML = coverArt();
   onLang(() => { document.title = pick(SITE.title); renderTimeline(); });
   renderStats();
   applyI18n();
-})();
+});
 </script>
 </body>
 </html>

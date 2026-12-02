@@ -1,0 +1,266 @@
+[
+  {
+    "id": "palace",
+    "lat": 12.663957,
+    "lng": 102.097496,
+    "img": "images/01-palace.jpg",
+    "tone": "#7A8A8E",
+    "kicker": {
+      "th": "จุดแรก",
+      "en": "First stop",
+      "zh": "第一站"
+    },
+    "title": {
+      "th": "วังสวนบ้านแก้ว · พระตำหนักใหญ่ (ตำหนักเทา)",
+      "en": "Wang Suan Ban Kaew · Main Residence (Grey Residence)",
+      "zh": "班盖花园宫 · 大寝宫（灰色寝宫）"
+    },
+    "text": {
+      "th": "สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินีในรัชกาลที่ 7 ทรงซื้อที่ดิน 687 ไร่ที่ตำบลสวนแก้ว และประทับที่นี่ระหว่าง พ.ศ. 2493–2511 พระตำหนักใหญ่สร้างบนเนินที่ลาดลงหุบเขา ใช้เป็นที่ประทับและรับรองแขก ตัวอาคารแบบครึ่งตึกครึ่งไม้ชั้นครึ่ง รูปทรงยุโรป ทาสีเทา ชั้นบนเป็นห้องบรรทม มีเฉลียงมองเห็นสวนได้ไกล เมื่อ 17 พฤศจิกายน 2499 รัชกาลที่ 9 และสมเด็จพระนางเจ้าสิริกิติ์เสด็จมาที่นี่ และทรงปลูกต้นจำปากับต้นเงาะไว้ข้างพระตำหนัก",
+      "en": "Queen Rambhai Barni, consort of King Rama VII, bought 687 rai of land at Tambon Suan Kaeo and lived here from 1950 to 1968. The Main Residence stands on a slope running down into the valley and served as her home and reception house. It is a European-style, one-and-a-half-storey building, half masonry and half timber, painted grey, with the royal bedroom upstairs and a veranda overlooking the gardens. On 17 November 1956 King Bhumibol and Queen Sirikit visited and planted a champak tree and a rambutan tree beside the residence.",
+      "zh": "拉玛七世王后兰派芭妮在素安盖区购地687莱，于1950–1968年间居住于此。大寝宫建在向山谷倾斜的坡地上，是王后的居所和接待宾客之处。建筑为欧式一层半半砖半木结构，外墙漆成灰色，楼上为寝室，阳台可远眺整个花园。1956年11月17日，普密蓬国王与诗丽吉王后到访，在寝宫旁种下黄兰树和红毛丹树。"
+    },
+    "facts": {
+      "th": ["ประทับ พ.ศ. 2493–2511", "ครึ่งตึกครึ่งไม้ ทาสีเทา", "ต้นไม้ทรงปลูก 17 พ.ย. 2499"],
+      "en": ["Royal home 1950–1968", "Half masonry, half timber, grey", "Royal trees planted 17 Nov 1956"],
+      "zh": ["1950–1968年王后居所", "半砖半木 · 灰色", "1956年11月17日御植树木"]
+    },
+    "photoTip": {
+      "th": "ภายในบางห้องอาจห้ามถ่ายภาพ สังเกตป้ายหน้าห้อง",
+      "en": "Some rooms inside may not allow photos — check the signs",
+      "zh": "馆内部分房间可能禁止拍照，请留意标识"
+    },
+    "source": "https://wiki.kpi.ac.th/index.php?title=สวนบ้านแก้ว"
+  },
+  {
+    "id": "monument",
+    "lat": 12.664391,
+    "lng": 102.097133,
+    "img": "images/02-monument.jpg",
+    "tone": "#FCEAF0",
+    "kicker": {
+      "th": "จุดสักการะ",
+      "en": "Place of homage",
+      "zh": "瞻仰处"
+    },
+    "title": {
+      "th": "พระราชินยานุสาวรีย์สมเด็จพระนางเจ้ารำไพพรรณี",
+      "en": "Royal Monument of Queen Rambhai Barni",
+      "zh": "兰派芭妮王后纪念像"
+    },
+    "text": {
+      "th": "พระราชินยานุสาวรีย์ของสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินีในรัชกาลที่ 7 ผู้เคยประทับที่สวนบ้านแก้ว และเป็นที่มาของชื่อมหาวิทยาลัย ลองสังเกตวงกลมบนรั้วด้านหลังและลวดลายบนเบาะที่ประทับ เป็น \"ลายลำแสงพระอาทิตย์ส่องผ่านเมฆ\" ซึ่งสื่อความหมายของพระนาม \"รำไพพรรณี\" ด้านหน้ามีป้ายคำกล่าวบูชาสำหรับผู้มาสักการะ",
+      "en": "The royal monument to Queen Rambhai Barni, consort of King Rama VII, who once lived at Suan Ban Kaew and after whom the university is named. Look at the round panels on the railing behind her and the pattern on her seat cushion: \"rays of sunlight shining through clouds\", the meaning of her name \"Rambhai Barni\". In front is a plaque with the words of homage for visitors who pay their respects.",
+      "zh": "拉玛七世王后兰派芭妮的纪念像。王后曾居住于班盖花园，大学亦以她的名字命名。请留意塑像后方栏杆上的圆形装饰和座垫上的花纹——\"阳光穿透云层\"的图案，正是\"兰派芭妮\"这个名字的含义。像前设有供参拜者诵读的礼敬词牌。"
+    },
+    "facts": {
+      "th": ["ลายลำแสงพระอาทิตย์ = ความหมายของพระนาม", "มีป้ายคำกล่าวบูชา"],
+      "en": ["Sun-ray motif = meaning of her name", "Plaque with words of homage"],
+      "zh": ["阳光图案 = 名字的含义", "设有礼敬词牌"]
+    },
+    "photoTip": {
+      "th": "ถ่ายอย่างสุภาพ ไม่ยืนบังหรือหันหลังให้พระบรมรูป",
+      "en": "Photograph respectfully — don't block or turn your back to the statue",
+      "zh": "请恭敬拍摄，勿遮挡或背对塑像"
+    },
+    "source": "สไลด์ ประวัติศาสตร์วังสวนบ้านแก้ว 1 (อ.ณัฏฐกฤต ชัยอริยเมธี) หน้า 7–9, 26"
+  },
+  {
+    "id": "museum",
+    "lat": 12.665674,
+    "lng": 102.097551,
+    "img": "images/03-museum.jpg",
+    "tone": "#EDE4D3",
+    "kicker": {
+      "th": "พิพิธภัณฑ์",
+      "en": "Museum",
+      "zh": "博物馆"
+    },
+    "title": {
+      "th": "พิพิธภัณฑ์วัฒนธรรมท้องถิ่นจันทบุรี",
+      "en": "Chanthaburi Local Culture Museum",
+      "zh": "尖竹汶地方文化博物馆"
+    },
+    "text": {
+      "th": "พิพิธภัณฑ์ที่เล่าเรื่องวิถีชีวิตและวัฒนธรรมท้องถิ่นของจังหวัดจันทบุรี ตั้งอยู่ติดกับพระตำหนักดอนแค แวะชมก่อนเดินต่อไปที่พระตำหนัก",
+      "en": "A museum telling the story of Chanthaburi's local ways of life and culture, right next to the Don Khae Residence. Drop in before walking on to the residence.",
+      "zh": "介绍尖竹汶府地方生活与文化的博物馆，紧邻敦凯寝宫。参观后再前往寝宫。"
+    },
+    "facts": {
+      "th": ["พิพิธภัณฑ์", "ตรวจสอบเวลาเปิดก่อนเข้าชม"],
+      "en": ["Museum", "Check opening hours before visiting"],
+      "zh": ["博物馆", "参观前请确认开放时间"]
+    },
+    "photoTip": {
+      "th": "ภายในบางห้องอาจห้ามถ่ายภาพ สังเกตป้ายหน้าห้อง",
+      "en": "Some rooms may not allow photos — check the signs",
+      "zh": "部分展厅可能禁止拍照，请留意标识"
+    },
+    "radius": 40
+  },
+  {
+    "id": "donkhae",
+    "lat": 12.665764,
+    "lng": 102.097671,
+    "img": "images/04-don-khae.jpg",
+    "tone": "#F9DDE7",
+    "kicker": {
+      "th": "ตำหนักประวัติศาสตร์",
+      "en": "Historic residence",
+      "zh": "历史寝宫"
+    },
+    "title": {
+      "th": "พระตำหนักดอนแค (ตำหนักแดง)",
+      "en": "Don Khae Residence (Red Residence)",
+      "zh": "敦凯寝宫（红色寝宫）"
+    },
+    "text": {
+      "th": "ชื่อ \"ดอนแค\" มาจากต้นแคฝรั่งที่ปลูกบนถนนหน้าพระตำหนัก เป็นที่ประทับของเจ้านายชั้นผู้ใหญ่และราชเลขานุการส่วนพระองค์ ต่อมาหม่อมเจ้าผ่องผัสมณี จักรพันธุ์ พระขนิษฐาของพระนางเจ้าฯ ทรงเป็นราชเลขานุการและประทับที่นี่ สมเด็จพระนางเจ้ารำไพพรรณีก็เสด็จมาประทับด้วย จนเสด็จกลับวังศุโขทัยเป็นการถาวร ตัวอาคารสองชั้นแบบยุโรป สร้างด้วยไม้สักทาสีแดง ด้านหลังมีสระน้ำขนาดใหญ่",
+      "en": "\"Don Khae\" is named after the Khae Farang trees planted along the road in front of the residence. It housed senior royals and the Queen's private secretary. Later Mom Chao Phongphatsamani Chakraphan, the Queen's younger sister, became her secretary and lived here, and the Queen also came to stay until she moved back to Sukhothai Palace for good. It is a two-storey European-style house of red-painted teak, with a large pond behind it.",
+      "zh": "\"敦凯\"之名来自寝宫前道路两旁种植的洋凯树。这里曾是高级王族和王后私人秘书的居所。后来王后的妹妹蓬帕萨玛妮·查克拉潘亲王出任秘书并居住于此，王后也曾移居这里，直到永久迁回素可泰宫。建筑为两层欧式柚木楼，漆成红色，后方有一个大池塘。"
+    },
+    "facts": {
+      "th": ["ไม้สัก 2 ชั้น ทาสีแดง", "สระน้ำใหญ่ด้านหลัง"],
+      "en": ["Two-storey red teak house", "Large pond behind"],
+      "zh": ["两层红色柚木楼", "后方大池塘"]
+    },
+    "photoTip": {
+      "th": "ถ่ายจากถนนหน้าตำหนักให้เห็นตัวเรือนสีแดงเต็มหลัง",
+      "en": "Shoot from the road in front to fit the whole red house",
+      "zh": "从寝宫前的道路拍摄，把整座红楼收进画面"
+    },
+    "source": "https://wiki.kpi.ac.th/index.php?title=สวนบ้านแก้ว",
+    "radius": 40
+  },
+  {
+    "id": "redhouse",
+    "lat": 12.663194,
+    "lng": 102.097234,
+    "img": "images/05-red-house.jpg",
+    "tone": "#F9DDE7",
+    "kicker": {
+      "th": "หมู่เรือนประวัติศาสตร์",
+      "en": "Historic houses",
+      "zh": "历史建筑群"
+    },
+    "title": {
+      "th": "เรือนแดง",
+      "en": "Red House",
+      "zh": "红屋"
+    },
+    "text": {
+      "th": "อยู่ทางทิศใต้ของพระตำหนักใหญ่ เป็นเรือนไม้ชั้นเดียวทาสีแดงทั้งหลัง ยกใต้ถุนสูง มีบันได 2 ทาง รูปร่างเหมือนเรือนเทา ต่างกันแค่สี ในอดีตเป็นบ้านพักของข้าหลวงที่ตามเสด็จมาจากกรุงเทพฯ",
+      "en": "South of the Main Residence. A single-storey timber house painted red all over, raised on high stilts with two stairways — the same shape as the Grey House, only a different colour. It once housed the royal attendants who followed the Queen from Bangkok.",
+      "zh": "位于大寝宫南面。单层木屋，整栋漆成红色，底层高架，设两处楼梯，外形与灰屋相同，只是颜色不同。昔日是随王后从曼谷前来的侍从的住所。"
+    },
+    "facts": {
+      "th": ["บ้านพักข้าหลวง", "รูปร่างเหมือนเรือนเทา"],
+      "en": ["Attendants' lodging", "Same shape as the Grey House"],
+      "zh": ["侍从住所", "外形与灰屋相同"]
+    },
+    "photoTip": {
+      "th": "ถ่ายเรือนแดงกับเรือนเทาคู่กันให้เห็นว่าเหมือนกันต่างแค่สี",
+      "en": "Frame the Red and Grey houses together to show they are twins",
+      "zh": "把红屋和灰屋拍在一起，看出它们只是颜色不同"
+    },
+    "source": "https://wiki.kpi.ac.th/index.php?title=สวนบ้านแก้ว"
+  },
+  {
+    "id": "greyhouse",
+    "lat": 12.663217,
+    "lng": 102.096913,
+    "img": "images/06-grey-house.jpg",
+    "tone": "#7A8A8E",
+    "kicker": {
+      "th": "หมู่เรือนประวัติศาสตร์",
+      "en": "Historic houses",
+      "zh": "历史建筑群"
+    },
+    "title": {
+      "th": "เรือนเทา",
+      "en": "Grey House",
+      "zh": "灰屋"
+    },
+    "text": {
+      "th": "อยู่ทางตะวันตกเฉียงใต้ของพระตำหนักใหญ่ เป็นเรือนไม้ชั้นเดียวทาสีเทาทั้งหลัง ยกใต้ถุนสูง หลังคามุงกระเบื้องลอนคู่ มีทางขึ้นลง 2 ทาง ในอดีตเป็นที่ประทับของสมเด็จพระนางเจ้ารำไพพรรณีระหว่างที่กำลังสร้างพระตำหนักใหญ่",
+      "en": "Southwest of the Main Residence. A single-storey timber house painted grey all over, raised on high stilts, with a corrugated tile roof and two stairways. Queen Rambhai Barni lived here while the Main Residence was being built.",
+      "zh": "位于大寝宫西南。单层木屋，整栋漆成灰色，底层高架，屋顶铺双槽瓦，设两处楼梯。大寝宫建造期间，兰派芭妮王后曾居住于此。"
+    },
+    "facts": {
+      "th": ["ที่ประทับระหว่างสร้างพระตำหนัก", "หลังคากระเบื้องลอนคู่"],
+      "en": ["Queen's home during construction", "Corrugated tile roof"],
+      "zh": ["建造期间的王后居所", "双槽瓦屋顶"]
+    },
+    "photoTip": {
+      "th": "ถ่ายจากมุมเฉียงให้เห็นใต้ถุนสูงและบันได",
+      "en": "Shoot at an angle to show the stilts and stairs",
+      "zh": "从斜角拍摄，拍出高架底层和楼梯"
+    },
+    "source": "https://wiki.kpi.ac.th/index.php?title=สวนบ้านแก้ว"
+  },
+  {
+    "id": "greenhouse",
+    "lat": 12.663391,
+    "lng": 102.096662,
+    "img": "images/07-green-house.jpg",
+    "tone": "#8AA37B",
+    "kicker": {
+      "th": "หมู่เรือนประวัติศาสตร์ · จุดติดต่อ",
+      "en": "Historic houses · visitor office",
+      "zh": "历史建筑群 · 接待处"
+    },
+    "title": {
+      "th": "เรือนเขียว",
+      "en": "Green House",
+      "zh": "绿屋"
+    },
+    "text": {
+      "th": "เรือนไม้ชั้นเดียวทาสีเขียวทั้งหลัง ยกใต้ถุนสูง มีระเบียงหน้าบ้าน หลังคามุงกระเบื้องลอนคู่ มีทางขึ้นลง 2 ทาง ในอดีตเป็นบ้านพักของราชเลขานุการ ปัจจุบันเป็นที่ทำการสำหรับผู้มาติดต่อเยี่ยมชมวังสวนบ้านแก้ว",
+      "en": "A single-storey timber house painted green all over, raised on high stilts, with a front veranda, a corrugated tile roof and two stairways. It was once the royal secretary's home and is now the visitor contact office for Wang Suan Ban Kaew.",
+      "zh": "单层木屋，整栋漆成绿色，底层高架，设前廊，屋顶铺双槽瓦，有两处楼梯。昔日是王室秘书的住所，现为班盖花园宫的参观接待处。"
+    },
+    "facts": {
+      "th": ["บ้านพักราชเลขานุการ", "จุดติดต่อผู้เยี่ยมชม"],
+      "en": ["Royal secretary's home", "Visitor contact office"],
+      "zh": ["王室秘书住所", "参观接待处"]
+    },
+    "photoTip": {
+      "th": "ระเบียงหน้าเรือนเป็นมุมถ่ายรูปที่สวย",
+      "en": "The front veranda makes a lovely photo spot",
+      "zh": "屋前的走廊是拍照的好地方"
+    },
+    "source": "https://wiki.kpi.ac.th/index.php?title=สวนบ้านแก้ว"
+  },
+  {
+    "id": "penghouse",
+    "lat": 12.662529,
+    "lng": 102.096109,
+    "img": "images/08-reuan-tan-peng.jpg",
+    "tone": "#F9DDE7",
+    "kicker": {
+      "th": "จุดสุดท้าย",
+      "en": "Last stop",
+      "zh": "最后一站"
+    },
+    "title": {
+      "th": "เรือนท่านเป้ง",
+      "en": "Ruean Than Peng",
+      "zh": "坦彭屋 (Ruean Than Peng)"
+    },
+    "text": {
+      "th": "เรือนเก่าหลังสุดท้ายของเส้นทาง ตั้งอยู่ริมทางออกจากเขตสวนบ้านแก้ว จากตรงนี้ทางเดินจะพากลับสู่ถนนในมหาวิทยาลัย",
+      "en": "The last old house on the route, at the edge of the Suan Ban Kaew grounds. From here the path leads back to the campus roads.",
+      "zh": "路线上最后一座老房子，位于班盖花园边缘。从这里步道将带你回到校园道路。"
+    },
+    "facts": {
+      "th": ["อาคารเก่า", "ทางกลับประตู 1"],
+      "en": ["Historic building", "Way back to Gate 1"],
+      "zh": ["老建筑", "返回1号门"]
+    },
+    "photoTip": {
+      "th": "ยืนริมทางเดิน ให้เห็นหน้าเรือนเต็มหลัง ช่วงเช้าแสงสวย",
+      "en": "Stand by the path to fit the whole front of the house; morning light is best",
+      "zh": "站在步道边拍下整座房屋正面，早晨光线最好"
+    }
+  }
+]

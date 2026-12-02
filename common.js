@@ -44,7 +44,7 @@ function mountLangSwitch(){
 }
 
 /* ---------- geometry (local metres) ----------
-   ROUTE = approach (Gate 1 → palace) followed by the tour inside the palace grounds.
+   ROUTE = approach (Gate 1 → parking = START) followed by the tour (parking → stop 1 → … → last stop).
    Segments [0, APPROACH_SEGS) are the approach; the rest is the tour. */
 const ROUTE = APPROACH.concat(TOUR_ROUTE.slice(1));
 const APPROACH_SEGS = APPROACH.length - 1;
@@ -57,7 +57,7 @@ const RXY = ROUTE.map(toXY);
 const CUM = [0];
 for (let i=1;i<RXY.length;i++) CUM.push(CUM[i-1] + Math.hypot(RXY[i][0]-RXY[i-1][0], RXY[i][1]-RXY[i-1][1]));
 const TOTAL = CUM[CUM.length-1];
-const APPROACH_LEN = CUM[APPROACH_SEGS];      // Gate 1 → palace (navigation only)
+const APPROACH_LEN = CUM[APPROACH_SEGS];      // Gate 1 → parking (navigation only)
 const TOUR_LEN = TOTAL - APPROACH_LEN;         // the tour itself
 
 function snapToRoute(ll, minSeg = 0, maxSeg = RXY.length-2){
@@ -85,8 +85,8 @@ function routeUpTo(along){
 (() => { let prevSeg = APPROACH_SEGS;
   STOPS.forEach((s,i) => {
     const sn = snapToRoute([s.lat,s.lng], prevSeg);
-    s.along = i === 0 ? APPROACH_LEN : i === STOPS.length-1 ? TOTAL : sn.along; prevSeg = sn.seg;
-    s.tourAlong = s.along - APPROACH_LEN;     // distance from the start of the tour
+    s.along = i === STOPS.length-1 ? TOTAL : sn.along; prevSeg = sn.seg;
+    s.tourAlong = START ? dist([START.lat, START.lng], [s.lat, s.lng]) : s.along - APPROACH_LEN;   // straight distance from the parking (stops can be visited in any order)
     s.radius = s.radius || CONFIG.arriveRadius;
   });
 })();
@@ -105,6 +105,7 @@ const ICON = {
   pulse:  '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
   book:   '<path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/>',
   globe:  '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/>',
+  flame:  '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.4-5.4 3.6-8 .9 1.6 1.8 2.6 3 3.2C12.6 7 13.4 5 15 3c.6 3.6 3.5 6 3.5 11 0 4.1-2.6 7-6.5 7z"/>',
   clock:  '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   ticket: '<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2z"/><path d="M12 7v10" stroke-dasharray="2 2"/>',
   shirt:  '<path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z"/>',
@@ -114,6 +115,7 @@ const ICON = {
   wc:     '<circle cx="8" cy="5.5" r="1.6"/><path d="M8 9v11M5.5 9h5l-.5 6H6z"/><circle cx="16" cy="5.5" r="1.6"/><path d="M16 9l-3 7h6zM15 16v4M17 16v4"/>',
   park:   '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>',
   water:  '<path d="M12 4s6 6.5 6 10.5a6 6 0 0 1-12 0C6 10.5 12 4 12 4z"/>',
+  info:   '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 7.5v.5"/>',
   bench:  '<path d="M4 11h16M5 15h14M7 11V8h10v3M7 15v4M17 15v4"/>',
   access: '<circle cx="12" cy="5" r="1.6"/><path d="M12 8v6h4l2 5M12 11h4"/><path d="M9.5 11.5A5 5 0 1 0 15 19"/>',
   camera: '<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/>',

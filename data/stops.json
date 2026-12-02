@@ -1,0 +1,314 @@
+[
+  {
+    "id": "palace",
+    "lat": 12.663957,
+    "lng": 102.097496,
+    "img": "images/01-palace.jpg",
+    "tone": "#7A8A8E",
+    "kicker": {
+      "th": "พระตำหนักใหญ่",
+      "en": "Main residence",
+      "zh": "大寝宫"
+    },
+    "title": {
+      "th": "พระตำหนักใหญ่ วังสวนบ้านแก้ว",
+      "en": "Main Villa · Wang Suan Ban Kaew",
+      "zh": "班盖花园宫 · 大寝宫"
+    },
+    "text": {
+      "th": "วันที่ 20 มิถุนายน 2493 สมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินีในรัชกาลที่ 7 พระชนมายุ 46 พรรษา เสด็จจากวังสระปทุมมาจันทบุรี พลตรีหม่อมทวีวงศ์ ถวัลยศักดิ์ เลขาธิการพระราชวัง เป็นผู้หาที่ดินให้ 687 ไร่ (ปัจจุบัน 730 ไร่ 3 งาน) ช่วงแรกประทับในเรือนไม้ไผ่หลังคามุงจากราว 3 ปี ก่อนมีพระตำหนักใหญ่หลังนี้ (Thao Villa · The Main Villa) การสร้างต้องใช้อิฐจำนวนมาก อิฐจากบัวทองราคาก้อนละ 2 บาทและขนส่งลำบาก จึงทรงสั่งเครื่องทำอิฐจากต่างประเทศ สร้างเตาเผาเอง และประทับตราบนอิฐว่า \"ส บ ก\" (สวนบ้านแก้ว) ปี 2511 เสด็จกลับไปประทับที่วังศุโขทัยเป็นการถาวร เมื่อที่ดินผืนนี้จะเป็นวิทยาลัยครูจันทบุรี จากมูลค่า 36 ล้านบาท ทรงรับเพียง 18 ล้าน ด้วยพระราชดำรัสว่า \"ฉันขอครึ่งเดียว อีกครึ่งหนึ่งเป็นวิทยาทาน\"",
+      "en": "On 20 June 1950 Queen Rambhai Barni, consort of King Rama VII, then 46, moved from Sa Pathum Palace to Chanthaburi. Maj. Gen. Mom Thawiwong Thawansak, the Royal Household Secretary, found her 687 rai of land (730 rai today). For about three years she lived in bamboo houses with thatched roofs before this Main Villa (Thao Villa) was built. Building it took a great many bricks; bought from Bua Thong they cost 2 baht each and were hard to transport, so she imported a brick-making machine, built her own kiln and stamped the bricks \"S B K\" for Suan Ban Kaew. In 1968 she returned to live at Sukhothai Palace for good. When the land was to become Chanthaburi Teachers College, she accepted only 18 of its 36 million baht value, saying: \"I ask for only half; the other half is a gift to education.\"",
+      "zh": "1950年6月20日，拉玛七世王后兰派芭妮（时年46岁）从沙巴吞宫迁居尖竹汶。宫务大臣他威旺·他万萨少将为她寻得土地687莱（今为730莱3安）。最初约三年，王后住在茅草顶的竹屋里，之后才建起这座大寝宫（Thao Villa）。建造需要大量砖块，从布阿通购买每块2泰铢且运输困难，于是王后从国外订购制砖机，自建砖窑，并在砖上印上\"ส บ ก\"（班盖花园）字样。1968年王后永久迁回素可泰宫。这片土地后来要成为尖竹汶师范学院，价值3600万泰铢，王后只收1800万，并说：\"我只要一半，另一半捐给教育。\""
+    },
+    "audio": {
+      "th": "sound/rambhai_barni_suan_ban_kaeo_history.wav"
+    },
+    "facts": {
+      "th": [
+        "เสด็จมา 20 มิ.ย. 2493",
+        "อิฐตรา ส บ ก ผลิตในวัง",
+        "\"อีกครึ่งหนึ่งเป็นวิทยาทาน\""
+      ],
+      "en": [
+        "Arrived 20 June 1950",
+        "Home-made \"S B K\" bricks",
+        "\"Half a gift to education\""
+      ],
+      "zh": [
+        "1950年6月20日迁居",
+        "自制\"ส บ ก\"砖",
+        "\"另一半捐给教育\""
+      ]
+    },
+    "photoTip": {
+      "th": "ภายในบางห้องอาจห้ามถ่ายภาพ สังเกตป้ายหน้าห้อง",
+      "en": "Some rooms inside may not allow photos — check the signs",
+      "zh": "馆内部分房间可能禁止拍照，请留意标识"
+    },
+    "source": "สไลด์ ประวัติศาสตร์วังสวนบ้านแก้ว 2 (อ.ณัฏฐกฤต ชัยอริยเมธี) หน้า 10–11, 21, 34, 68–69, 89"
+  },
+  {
+    "id": "monument",
+    "lat": 12.664391,
+    "lng": 102.097133,
+    "img": "images/02-monument.jpg",
+    "tone": "#FCEAF0",
+    "kicker": {
+      "th": "จุดสักการะ",
+      "en": "Place of homage",
+      "zh": "瞻仰处"
+    },
+    "title": {
+      "th": "พระราชินยานุสาวรีย์สมเด็จพระนางเจ้ารำไพพรรณี",
+      "en": "Royal Monument of Queen Rambhai Barni",
+      "zh": "兰派芭妮王后纪念像"
+    },
+    "text": {
+      "th": "พระราชินยานุสาวรีย์ของสมเด็จพระนางเจ้ารำไพพรรณี พระบรมราชินีในรัชกาลที่ 7 ผู้ประทับที่วังสวนบ้านแก้วและเป็นที่มาของชื่อมหาวิทยาลัย ออกแบบโดยนายสาโรจน์ จารักษ์ รองอธิบดีกรมศิลปากร อัญเชิญขึ้นประดิษฐานบนพระแท่นเมื่อ 14 กุมภาพันธ์ 2543 และสมเด็จพระเทพรัตนราชสุดาฯ เสด็จมาทรงเปิดเมื่อ 24 กรกฎาคม 2543 ลองสังเกตวงกลมบนรั้วด้านหลังและลวดลายบนเบาะที่ประทับ เป็น \"ลายลำแสงพระอาทิตย์ส่องผ่านเมฆ\" ซึ่งสื่อความหมายของพระนาม \"รำไพพรรณี\" ด้านหน้ามีป้ายคำกล่าวบูชาสำหรับผู้มาสักการะ",
+      "en": "The royal monument to Queen Rambhai Barni, consort of King Rama VII, who lived at Wang Suan Ban Kaew and after whom the university is named. It was designed by Saroj Jarak, Deputy Director-General of the Fine Arts Department, placed on its pedestal on 14 February 2000, and opened by HRH Princess Maha Chakri Sirindhorn on 24 July 2000. Look at the round panels on the railing behind her and the pattern on her seat cushion: \"rays of sunlight shining through clouds\", the meaning of her name \"Rambhai Barni\". In front is a plaque with the words of homage for visitors who pay their respects.",
+      "zh": "拉玛七世王后兰派芭妮的纪念像。王后曾居住于班盖花园宫，大学亦以她的名字命名。塑像由艺术厅副厅长萨罗·扎拉设计，2000年2月14日安放于基座上，2000年7月24日由诗琳通公主主持揭幕。请留意塑像后方栏杆上的圆形装饰和座垫上的花纹——\"阳光穿透云层\"的图案，正是\"兰派芭妮\"这个名字的含义。像前设有供参拜者诵读的礼敬词牌。"
+    },
+    "audio": {
+      "th": "sound/rambhai_barni_monument_formal_faster.wav"
+    },
+    "facts": {
+      "th": ["เปิด 24 ก.ค. 2543", "ลายลำแสงพระอาทิตย์ = ความหมายของพระนาม", "มีป้ายคำกล่าวบูชา"],
+      "en": ["Opened 24 July 2000", "Sun-ray motif = meaning of her name", "Plaque with words of homage"],
+      "zh": ["2000年7月24日揭幕", "阳光图案 = 名字的含义", "设有礼敬词牌"]
+    },
+    "photoTip": {
+      "th": "ถ่ายอย่างสุภาพ ไม่ยืนบังหรือหันหลังให้พระบรมรูป",
+      "en": "Photograph respectfully — don't block or turn your back to the statue",
+      "zh": "请恭敬拍摄，勿遮挡或背对塑像"
+    },
+    "source": "สไลด์ ประวัติศาสตร์วังสวนบ้านแก้ว 1 (อ.ณัฏฐกฤต ชัยอริยเมธี) หน้า 7–9, 26 · สไลด์ ประวัติศาสตร์วังสวนบ้านแก้ว 2 (อ.ณัฏฐกฤต ชัยอริยเมธี) หน้า 81–82"
+  },
+  {
+    "id": "museum",
+    "lat": 12.665674,
+    "lng": 102.097551,
+    "img": "images/03-museum.jpg",
+    "tone": "#EDE4D3",
+    "kicker": {
+      "th": "พิพิธภัณฑ์",
+      "en": "Museum",
+      "zh": "博物馆"
+    },
+    "title": {
+      "th": "พิพิธภัณฑ์วัฒนธรรมท้องถิ่นจันทบุรี",
+      "en": "Chanthaburi Local Culture Museum",
+      "zh": "尖竹汶地方文化博物馆"
+    },
+    "text": {
+      "th": "พิพิธภัณฑ์วัฒนธรรมท้องถิ่นจันทบุรี (Chanthaburi Folk Museum) อยู่ในอาคารพระตำหนักดอนแค เล่าเรื่องวิถีชีวิตชาวจันทบุรี เรื่องหนึ่งที่ผูกกับวังนี้คือ \"เสื่อจันทบูรณ์\" สมเด็จพระนางเจ้ารำไพพรรณีเสด็จไปทอดพระเนตรการทอเสื่อของแม่ชีวัดญวน แล้วทรงพัฒนาเป็น \"อุตสาหกรรมชาวบ้าน\" ใช้เครื่องหมายการค้ารูปคนหาบกระจาด ชาวบ้านเรียกกันว่า \"ผลิตภัณฑ์เสื่อสมเด็จฯ\"",
+      "en": "The Chanthaburi Folk Museum is housed in the Don Khae Villa and tells the story of local life in Chanthaburi. One story tied to this palace is the Chanthaboon reed mat: Queen Rambhai Barni watched the nuns of Wat Yuan weaving mats, then developed it into a \"village industry\" with a trademark of a man carrying baskets on a shoulder pole. People called them \"the Queen's mats\".",
+      "zh": "尖竹汶民俗博物馆设在敦凯寝宫内，介绍尖竹汶的地方生活。与这座宫殿相关的一个故事是\"尖竹汶草席\"：兰派芭妮王后曾去观看越南寺修女编织草席，之后将其发展为\"乡村工业\"，商标是一个挑着箩筐的人，民间称之为\"王后草席\"。"
+    },
+    "audio": {
+      "th": "sound/chanthaburi_folk_museum.wav"
+    },
+    "facts": {
+      "th": [
+        "อยู่ในพระตำหนักดอนแค",
+        "เสื่อจันทบูรณ์ \"เสื่อสมเด็จฯ\"",
+        "ตรวจสอบเวลาเปิดก่อนเข้าชม"
+      ],
+      "en": [
+        "Inside the Don Khae Villa",
+        "Chanthaboon \"Queen's mats\"",
+        "Check opening hours before visiting"
+      ],
+      "zh": [
+        "位于敦凯寝宫内",
+        "尖竹汶\"王后草席\"",
+        "参观前请确认开放时间"
+      ]
+    },
+    "photoTip": {
+      "th": "ภายในบางห้องอาจห้ามถ่ายภาพ สังเกตป้ายหน้าห้อง",
+      "en": "Some rooms may not allow photos — check the signs",
+      "zh": "部分展厅可能禁止拍照，请留意标识"
+    },
+    "source": "สไลด์ ประวัติศาสตร์วังสวนบ้านแก้ว 2 (อ.ณัฏฐกฤต ชัยอริยเมธี) หน้า 22, 38"
+  },
+  {
+    "id": "donkhae",
+    "lat": 12.665764,
+    "lng": 102.097671,
+    "img": "images/04-don-khae.jpg",
+    "tone": "#F9DDE7",
+    "kicker": {
+      "th": "ตำหนักประวัติศาสตร์",
+      "en": "Historic residence",
+      "zh": "历史寝宫"
+    },
+    "title": {
+      "th": "พระตำหนักดอนแค (พระตำหนักแดง)",
+      "en": "Don Khae Villa (Red Villa)",
+      "zh": "敦凯寝宫（红色寝宫）"
+    },
+    "text": {
+      "th": "พระตำหนักดอนแค หรือ Red Villa ป้ายหน้าอาคารเรียกว่า \"พระตำหนักแดง\" ตามสีของตัวอาคาร หลังคายาวต่อกันหลายช่วง ภาพเก่าแสดงชีวิตครอบครัวที่นี่ ทั้งรถสกู๊ตเตอร์พ่วงข้างหน้าตำหนักและรั้วไม้ระแนงสีขาว ปัจจุบันอาคารเป็นที่ตั้งของพิพิธภัณฑ์วัฒนธรรมท้องถิ่นจันทบุรี",
+      "en": "Don Khae Villa, the Red Villa; the sign in front calls it \"Phra Tamnak Daeng\" after its colour. Its long roofs run on in several sections. Old photos show family life here: a sidecar scooter in front of the villa and a white picket fence. Today the building houses the Chanthaburi Folk Museum.",
+      "zh": "敦凯寝宫又称红色寝宫，门前的牌子按其颜色称为\"红寝宫\"。长长的屋顶分成数段相连。老照片记录了这里的家庭生活：寝宫前的边三轮摩托车和白色木栅栏。如今这里是尖竹汶民俗博物馆所在地。"
+    },
+    "audio": {
+      "th": "sound/don_khae_villa.wav"
+    },
+    "facts": {
+      "th": ["Red Villa · พระตำหนักแดง", "ปัจจุบันเป็นพิพิธภัณฑ์"],
+      "en": ["Red Villa", "Now a museum"],
+      "zh": ["红色寝宫", "现为博物馆"]
+    },
+    "photoTip": {
+      "th": "ถ่ายจากถนนหน้าตำหนักให้เห็นตัวเรือนสีแดงเต็มหลัง",
+      "en": "Shoot from the road in front to fit the whole red house",
+      "zh": "从寝宫前的道路拍摄，把整座红楼收进画面"
+    },
+    "source": "สไลด์ ประวัติศาสตร์วังสวนบ้านแก้ว 2 (อ.ณัฏฐกฤต ชัยอริยเมธี) หน้า 22–24"
+  },
+  {
+    "id": "redhouse",
+    "lat": 12.663194,
+    "lng": 102.097234,
+    "img": "images/05-red-house.jpg",
+    "tone": "#F9DDE7",
+    "kicker": {
+      "th": "เรือนชุดแรก 3 หลัง",
+      "en": "The first three houses",
+      "zh": "最早的三座房屋"
+    },
+    "title": {
+      "th": "เรือนแดง",
+      "en": "Red House",
+      "zh": "红屋"
+    },
+    "text": {
+      "th": "เรือนแดง (Daeng House) เป็นหนึ่งใน \"เรือนชุดแรก 3 หลัง\" ของวัง คู่กับเรือนเทาและเรือนเขียว เป็นเรือนไม้ยกใต้ถุน ทาสีแดงทั้งหลัง ในยุคนั้นที่ดินรอบวังเป็นไร่ หม่อมเจ้าสิทธิพร กฤดากร ผู้เชี่ยวชาญด้านการเกษตร ทูลแนะนำให้ทดลองปลูกแตงโม แตงไทย และแคนตาลูป ราว 8 ไร่ ได้ผลดีมาก โดยเฉพาะแตงโมที่ลูกโตน้ำหนักมาก มีภาพแตงโมบางเปิดหนัก 12 กิโลกรัม แตงโมเหล่านี้ทรงปลูกไว้เสวยและแจกจ่าย ไม่ได้นำออกขาย",
+      "en": "The Red House (Daeng House) is one of the palace's \"first three houses\", together with the Grey and Green houses: a timber house on stilts painted red all over. In those days the land around was farmland. Mom Chao Sithiporn Kridakara, an agricultural expert, advised the Queen to try growing watermelon, Thai melon and cantaloupe on about 8 rai. The harvest was excellent, especially the huge watermelons; one photo shows a 12 kg Bang Poet watermelon. She grew them to eat and give away, never to sell.",
+      "zh": "红屋是宫中\"最早的三座房屋\"之一，与灰屋、绿屋并列，是整栋漆成红色的高脚木屋。当年宫殿周围都是农地。农业专家西提蓬·格里达功亲王建议王后试种西瓜、泰国甜瓜和哈密瓜约8莱，收成很好，尤其是西瓜又大又重，有张照片里的邦佩西瓜重达12公斤。这些瓜只供王后食用和分送他人，从不出售。"
+    },
+    "audio": {
+      "th": "sound/daeng_house_watermelon.wav"
+    },
+    "facts": {
+      "th": ["เรือนชุดแรก 3 หลัง", "แตงโมบางเปิด 12 กก."],
+      "en": ["One of the first three houses", "12 kg Bang Poet watermelon"],
+      "zh": ["最早的三座房屋之一", "12公斤邦佩西瓜"]
+    },
+    "photoTip": {
+      "th": "ถอยออกมาให้เห็นเรือนแดงคู่กับเรือนเทาหรือเรือนเขียว เก็บภาพเรือนชุดแรกไว้ในเฟรมเดียว",
+      "en": "Step back to frame the Red House with the Grey or Green House: the first houses in one shot",
+      "zh": "退后几步，把红屋与灰屋或绿屋拍进同一画面"
+    },
+    "source": "สไลด์ ประวัติศาสตร์วังสวนบ้านแก้ว 2 (อ.ณัฏฐกฤต ชัยอริยเมธี) หน้า 12, 17, 19"
+  },
+  {
+    "id": "greyhouse",
+    "lat": 12.663217,
+    "lng": 102.096913,
+    "img": "images/06-grey-house.jpg",
+    "tone": "#7A8A8E",
+    "kicker": {
+      "th": "เรือนชุดแรก 3 หลัง",
+      "en": "The first three houses",
+      "zh": "最早的三座房屋"
+    },
+    "title": {
+      "th": "เรือนเทา",
+      "en": "Grey House",
+      "zh": "灰屋"
+    },
+    "text": {
+      "th": "เรือนเทาเป็นหนึ่งใน \"เรือนชุดแรก 3 หลัง\" เรือนไม้ยกใต้ถุนทาสีเทา มีบันไดอิฐขึ้นหน้าเรือน ชีวิตที่สวนบ้านแก้วของสมเด็จพระนางเจ้ารำไพพรรณีเรียบง่ายและลงมือเอง ผู้ใกล้ชิดเล่าว่า \"สมเด็จฯ เคยทรงขับรถแทรคเตอร์และตัดหญ้าด้วยพระองค์เอง เมื่อมีการปลูกข้าว สมเด็จฯ เคยทรงเกี่ยวข้าวและสีข้าวเอง นอกจากนี้ยังทรงปลูกถั่วลิสงเอง และทรงเก็บเองด้วย\"",
+      "en": "The Grey House is one of the \"first three houses\": a grey timber house on stilts with brick steps at the front. Queen Rambhai Barni's life at Suan Ban Kaew was simple and hands-on. Someone close to her recalled: \"She drove the tractor and mowed the grass herself. When rice was planted she harvested and milled it herself, and she grew and picked her own peanuts.\"",
+      "zh": "灰屋是\"最早的三座房屋\"之一，漆成灰色的高脚木屋，屋前有砖砌台阶。兰派芭妮王后在班盖花园的生活简朴且事事亲力亲为。身边的人回忆：\"王后曾亲自驾驶拖拉机、割草；种稻时亲自收割、碾米；还亲手种花生、收花生。\""
+    },
+    "audio": {
+      "th": "sound/thao_house_narration.wav"
+    },
+    "facts": {
+      "th": ["เรือนชุดแรก 3 หลัง", "ทรงขับแทรคเตอร์เอง"],
+      "en": ["One of the first three houses", "She drove the tractor herself"],
+      "zh": ["最早的三座房屋之一", "王后亲自开拖拉机"]
+    },
+    "photoTip": {
+      "th": "ถ่ายจากมุมเฉียงให้เห็นใต้ถุนสูงและบันได",
+      "en": "Shoot at an angle to show the stilts and stairs",
+      "zh": "从斜角拍摄，拍出高架底层和楼梯"
+    },
+    "source": "สไลด์ ประวัติศาสตร์วังสวนบ้านแก้ว 2 (อ.ณัฏฐกฤต ชัยอริยเมธี) หน้า 14, 17–18"
+  },
+  {
+    "id": "greenhouse",
+    "lat": 12.663391,
+    "lng": 102.096662,
+    "img": "images/07-green-house.jpg",
+    "tone": "#8AA37B",
+    "kicker": {
+      "th": "เรือนชุดแรก 3 หลัง",
+      "en": "The first three houses",
+      "zh": "最早的三座房屋"
+    },
+    "title": {
+      "th": "เรือนเขียว",
+      "en": "Green House",
+      "zh": "绿屋"
+    },
+    "text": {
+      "th": "เรือนเขียว (Khieo House) เรือนไม้ยกใต้ถุนทาสีเขียว มีระเบียงยาวหน้าเรือน เป็นหลังที่สามของ \"เรือนชุดแรก 3 หลัง\" มองไปรอบๆ วังจะเห็นต้นไม้ที่สมเด็จพระนางเจ้ารำไพพรรณีทรงปลูก ไม้ยืนต้น เช่น มะฮอกกานี ราชพฤกษ์ ศรีตรัง เสลา อินทนิล หางนกยูงฝรั่ง เหลืองอินเดีย ไม้พุ่ม เช่น ลั่นทม แก้ว แคฝรั่ง อโศกสปัน และไม้เถาเลื้อย เช่น พวงแสด พวงคราม พวงหยก ว่านสี่ทิศ",
+      "en": "The Green House (Khieo House) is a green timber house on stilts with a long front veranda, the third of the \"first three houses\". Look around the grounds for trees the Queen planted: mahogany, golden shower, Indian cork tree, Lagerstroemia, queen's crape myrtle, royal poinciana and yellow trumpet trees; shrubs such as frangipani, orange jasmine and gliricidia; and climbers such as flame vine, petrea and jade vine.",
+      "zh": "绿屋是漆成绿色的高脚木屋，屋前有长长的走廊，是\"最早的三座房屋\"中的第三座。环顾四周，可以看到王后亲手种下的树木：桃花心木、腊肠树、老鸦烟筒花、紫薇、大花紫薇、凤凰木、黄钟花等乔木；鸡蛋花、九里香、格力豆等灌木；以及炮仗花、蓝花藤、翡翠葛等攀缘植物。"
+    },
+    "audio": {
+      "th": "sound/khieo_house_narration.wav"
+    },
+    "facts": {
+      "th": ["เรือนชุดแรก 3 หลัง", "ต้นไม้ที่ทรงปลูกรอบวัง"],
+      "en": ["One of the first three houses", "Trees planted by the Queen"],
+      "zh": ["最早的三座房屋之一", "王后亲植的树木"]
+    },
+    "photoTip": {
+      "th": "ระเบียงหน้าเรือนเป็นมุมถ่ายรูปที่สวย ช่วงต้นปีเหลืองอินเดียบานทั้งต้น",
+      "en": "The front veranda makes a lovely photo spot; yellow trumpet trees bloom early in the year",
+      "zh": "屋前走廊是拍照好地方，年初黄钟花满树盛开"
+    },
+    "source": "สไลด์ ประวัติศาสตร์วังสวนบ้านแก้ว 2 (อ.ณัฏฐกฤต ชัยอริยเมธี) หน้า 17, 20, 35"
+  },
+  {
+    "id": "penghouse",
+    "lat": 12.662529,
+    "lng": 102.096109,
+    "img": "images/08-reuan-tan-peng.jpg",
+    "tone": "#F9DDE7",
+    "kicker": {
+      "th": "เรือนเจ้านาย",
+      "en": "Royal family house",
+      "zh": "王族住所"
+    },
+    "title": {
+      "th": "เรือนท่านเป้ง (เรือนหม่อมเจ้าประดิษฐา จักรพันธุ์)",
+      "en": "Ruean Than Peng (House of Mom Chao Praditha Chakraphan)",
+      "zh": "坦彭屋（巴迪塔·查克拉潘亲王之屋）"
+    },
+    "text": {
+      "th": "เรือนของหม่อมเจ้าประดิษฐา จักรพันธุ์ หรือที่เรียกกันว่า \"เรือนท่านเป้ง\" เป็นเรือนไม้สองชั้นทาสีเทา ชั้นล่างก่ออิฐ มีบันไดภายนอกขึ้นชั้นบน ใหญ่กว่าเรือนชุดแรกสามหลัง แสดงให้เห็นว่าในวังสวนบ้านแก้วไม่ได้มีแค่ที่ประทับของพระนางเจ้าฯ แต่ยังมีเรือนของพระประยูรญาติที่มาอยู่ใกล้ชิดด้วย",
+      "en": "The house of Mom Chao Praditha Chakraphan, known as \"Ruean Than Peng\": a two-storey grey timber house on a brick ground floor, with an outside staircase to the upper floor. It is larger than the first three houses, a reminder that Wang Suan Ban Kaew held not only the Queen's residence but also homes of relatives who lived close by.",
+      "zh": "巴迪塔·查克拉潘亲王的住所，人称\"坦彭屋\"。这是一座两层灰色木屋，底层为砖砌，有外部楼梯通往二楼，比最早的三座房屋更大。它说明班盖花园宫里不只有王后的寝宫，还有住在附近的王族亲属的房屋。"
+    },
+    "audio": {
+      "th": "sound/than_peng_house.wav"
+    },
+    "facts": {
+      "th": ["เรือนไม้ 2 ชั้น ชั้นล่างก่ออิฐ", "เรือนของพระประยูรญาติ"],
+      "en": ["Two storeys, brick ground floor", "A relative's house"],
+      "zh": ["两层木屋，底层砖砌", "王族亲属住所"]
+    },
+    "photoTip": {
+      "th": "ยืนริมทางเดิน ให้เห็นหน้าเรือนเต็มหลัง ช่วงเช้าแสงสวย",
+      "en": "Stand by the path to fit the whole front of the house; morning light is best",
+      "zh": "站在步道边拍下整座房屋正面，早晨光线最好"
+    },
+    "source": "สไลด์ ประวัติศาสตร์วังสวนบ้านแก้ว 2 (อ.ณัฏฐกฤต ชัยอริยเมธี) หน้า 27"
+  }
+]
