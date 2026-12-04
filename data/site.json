@@ -11,25 +11,46 @@
     "kcalPerKm": 65,
     "arriveRadius": 10,
     "guideShowMeters": 50,
+    "approachShowMeters": 60,
+    "golfShowMeters": 50,
+    "golfArriveMeters": 20,
     "offRouteMeters": 40,
     "maxAccuracy": 35,
     "farFromStart": 1500,
     "simSpeedup": 6
   },
-  "entry": {
-    "lat": 12.660036,
-    "lng": 102.093498,
-    "title": {
-      "th": "ประตู 1 · ทางเข้า / ที่จอดรถ",
-      "en": "Gate 1 · entrance / parking",
-      "zh": "1号门 · 入口 / 停车"
+  "gates": [
+    {
+      "id": "gate1",
+      "lat": 12.660036,
+      "lng": 102.093498,
+      "title": {
+        "th": "ประตู 1 · ทางเข้า / ที่จอดรถ",
+        "en": "Gate 1 · entrance / parking",
+        "zh": "1号门 · 入口 / 停车"
+      },
+      "text": {
+        "th": "จอดรถที่ประตู 1 ฝั่งตะวันตกของมหาวิทยาลัยราชภัฏรำไพพรรณี แล้วเดินตามเส้นนำทางไปที่วัง",
+        "en": "Park at Gate 1 on the west side of Rambhai Barni Rajabhat University, then follow the guide line to the palace.",
+        "zh": "在兰派芭妮皇家大学西侧1号门停车，然后沿导航线步行前往宫殿。"
+      }
     },
-    "text": {
-      "th": "จอดรถที่ประตู 1 ฝั่งตะวันตกของมหาวิทยาลัยราชภัฏรำไพพรรณี แล้วเดินตามเส้นนำทางไปที่วัง",
-      "en": "Park at Gate 1 on the west side of Rambhai Barni Rajabhat University, then follow the guide line to the palace.",
-      "zh": "在兰派芭妮皇家大学西侧1号门停车，然后沿导航线步行前往宫殿。"
+    {
+      "id": "gate3",
+      "lat": 12.665276,
+      "lng": 102.104494,
+      "title": {
+        "th": "ประตู 3 · ฝั่งถนนสุขุมวิท",
+        "en": "Gate 3 · Sukhumvit Road side",
+        "zh": "3号门 · 素坤逸路一侧"
+      },
+      "text": {
+        "th": "เข้าทางประตู 3 แล้วเดินตามเส้นนำทางไปที่จอดรถหน้าวัง มี 2 ทาง: ทางใต้ (สั้นกว่า) หรืออ้อมทางเหนือผ่านสนามกีฬา",
+        "en": "Enter at Gate 3 and follow the guide line to the parking by the palace. Two ways: the southern road (shorter) or around the north past the stadium.",
+        "zh": "从3号门进入，沿导航线步行到宫殿旁的停车场。有两条路：南边的路（较近），或从北边绕经体育场。"
+      }
     }
-  },
+  ],
   "start": {
     "lat": 12.663668,
     "lng": 102.096166,

@@ -44,21 +44,40 @@ function mountLangSwitch(){
 }
 
 /* ---------- geometry (local metres) ----------
-   ROUTE = approach (Gate 1 → parking = START) followed by the tour (parking → stop 1 → … → last stop).
-   Segments [0, APPROACH_SEGS) are the approach; the rest is the tour. */
-const ROUTE = APPROACH.concat(TOUR_ROUTE.slice(1));
-const APPROACH_SEGS = APPROACH.length - 1;
-const lat0 = ROUTE[0][0], lng0 = ROUTE[0][1];
+   ROUTE = approach (one gate → parking = START) followed by the tour (parking → stop 1 → … → last stop).
+   Segments [0, APPROACH_SEGS) are the approach; the rest is the tour. useApproach(i) switches the gate. */
+const lat0 = APPROACH[0][0], lng0 = APPROACH[0][1];
 const KX = 111320 * Math.cos(lat0 * Math.PI/180), KY = 110540;
 const toXY = ll => [(ll[1]-lng0)*KX, (ll[0]-lat0)*KY];
 const toLL = xy => [xy[1]/KY + lat0, xy[0]/KX + lng0];
 const dist = (a,b) => { const p = toXY(a), q = toXY(b); return Math.hypot(p[0]-q[0], p[1]-q[1]); };
-const RXY = ROUTE.map(toXY);
-const CUM = [0];
-for (let i=1;i<RXY.length;i++) CUM.push(CUM[i-1] + Math.hypot(RXY[i][0]-RXY[i-1][0], RXY[i][1]-RXY[i-1][1]));
-const TOTAL = CUM[CUM.length-1];
-const APPROACH_LEN = CUM[APPROACH_SEGS];      // Gate 1 → parking (navigation only)
-const TOUR_LEN = TOTAL - APPROACH_LEN;         // the tour itself
+const pathLen = p => { let s = 0; for (let i=1;i<p.length;i++) s += dist(p[i-1], p[i]); return s; };
+// how far a point is from a path (metres) — used to tell which gate's way someone is on
+function offPath(ll, p){
+  const q = toXY(ll); let best = Infinity;
+  for (let i=0;i<p.length-1;i++){
+    const a = toXY(p[i]), b = toXY(p[i+1]), dx = b[0]-a[0], dy = b[1]-a[1], L2 = dx*dx+dy*dy;
+    const u = L2 ? Math.max(0, Math.min(1, ((q[0]-a[0])*dx + (q[1]-a[1])*dy) / L2)) : 0;
+    best = Math.min(best, Math.hypot(q[0]-a[0]-u*dx, q[1]-a[1]-u*dy));
+  }
+  return best;
+}
+APPROACHES.forEach(a => a.len = pathLen(a.path));
+
+// the route in use = one gate's approach + the tour; useApproach() switches it (gate 1, gate 3, …)
+let APPROACH_I = 0, ROUTE, APPROACH_SEGS, RXY, CUM, TOTAL, APPROACH_LEN, TOUR_LEN;
+function useApproach(i){
+  APPROACH_I = i; APPROACH = APPROACHES[i].path; ENTRY = APPROACHES[i].gateInfo;
+  ROUTE = APPROACH.concat(TOUR_ROUTE.slice(1));
+  APPROACH_SEGS = APPROACH.length - 1;
+  RXY = ROUTE.map(toXY);
+  CUM = [0];
+  for (let k=1;k<RXY.length;k++) CUM.push(CUM[k-1] + Math.hypot(RXY[k][0]-RXY[k-1][0], RXY[k][1]-RXY[k-1][1]));
+  TOTAL = CUM[CUM.length-1];
+  APPROACH_LEN = CUM[APPROACH_SEGS];      // gate → parking (navigation only)
+  TOUR_LEN = TOTAL - APPROACH_LEN;         // the tour itself
+  placeStops();
+}
 
 function snapToRoute(ll, minSeg = 0, maxSeg = RXY.length-2){
   const p = toXY(ll); let best = { off: Infinity };
@@ -82,14 +101,15 @@ function routeUpTo(along){
   out.push(pointAt(along)); return out;
 }
 // stops are in walking order on the tour part, so each one is snapped only to the route after the previous stop
-(() => { let prevSeg = APPROACH_SEGS;
+function placeStops(){ let prevSeg = APPROACH_SEGS;
   STOPS.forEach((s,i) => {
     const sn = snapToRoute([s.lat,s.lng], prevSeg);
     s.along = i === STOPS.length-1 ? TOTAL : sn.along; prevSeg = sn.seg;
     s.tourAlong = START ? dist([START.lat, START.lng], [s.lat, s.lng]) : s.along - APPROACH_LEN;   // straight distance from the parking (stops can be visited in any order)
     s.radius = s.radius || CONFIG.arriveRadius;
   });
-})();
+}
+useApproach(0);
 
 const UNIT = { th:{m:"ม.",km:"กม.",min:"นาที"}, en:{m:"m",km:"km",min:"min"}, zh:{m:"米",km:"公里",min:"分钟"} };
 const fmtDist = m => m < 1000 ? `${Math.round(m)} ${UNIT[lang].m}` : `${(m/1000).toFixed(2)} ${UNIT[lang].km}`;

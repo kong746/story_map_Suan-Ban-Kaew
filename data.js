@@ -5,7 +5,7 @@
    วิธีใช้ในหน้าเว็บ:
      <script src="data.js" data-load="i18n.js common.js"></script>
      <script> BK_READY.then(function(){ ...โค้ดของหน้า... }); </script>
-   data.js จะโหลด JSON ทั้งหมด → สร้างตัวแปร SITE, CONFIG, ENTRY, START, STOPS, APPROACH, TOUR_ROUTE,
+   data.js จะโหลด JSON ทั้งหมด → สร้างตัวแปร SITE, CONFIG, GATES, ENTRY, START, STOPS, APPROACHES, APPROACH, TOUR_ROUTE,
    ACTIVITIES, FACILITIES, VISIT → โหลดสคริปต์ใน data-load ตามลำดับ → แล้วค่อยรันโค้ดของหน้า
 
    ⚠ fetch ไฟล์ JSON ไม่ได้ถ้าเปิดแบบ double-click (file://) ต้องเปิดผ่านเซิร์ฟเวอร์
@@ -23,7 +23,7 @@ window.BK_READY = (function(){
   });
   const loadScript = src => new Promise((ok, fail) => {
     const s = document.createElement("script");
-    s.src = base + src;
+    s.src = base + src + v;                            // v = กันเบราว์เซอร์จำ common.js / i18n.js เก่า
     s.onload = ok;
     s.onerror = () => fail(new Error("โหลด " + src + " ไม่ได้"));
     document.head.appendChild(s);
@@ -43,9 +43,13 @@ window.BK_READY = (function(){
 
   const ready = Promise.all(["site.json", "stops.json", "routes.json", "activities.json", "facilities.json", "visit.json"].map(getJSON))
     .then(([site, stops, routes, activities, facilities, visit]) => {
+      // ทางเข้าได้หลายประตู: GATES (site.json → gates) · APPROACHES (routes.json → approaches) เส้นละ 1 ทางจากประตูไปที่จอดรถ
+      const gates = site.gates || [Object.assign({ id: "gate1" }, site.entry)];
+      const approaches = (routes.approaches || [{ id: "gate1", gate: gates[0].id, path: routes.approach }])
+        .map(a => Object.assign({}, a, { gateInfo: gates.find(g => g.id === a.gate) || gates[0] }));
       Object.assign(window, {
-        SITE: site.site, CONFIG: site.config, ENTRY: site.entry, START: site.start,
-        STOPS: stops, APPROACH: routes.approach, TOUR_ROUTE: routes.tour,
+        SITE: site.site, CONFIG: site.config, GATES: gates, ENTRY: gates[0], START: site.start,
+        STOPS: stops, APPROACHES: approaches, APPROACH: approaches[0].path, TOUR_ROUTE: routes.tour,
         ACTIVITIES: activities, FACILITIES: facilities, VISIT: visit
       });
       return after.reduce((p, src) => p.then(() => loadScript(src)), Promise.resolve());
