@@ -73,6 +73,8 @@
     background: var(--card); color: var(--ink); font: 600 12px/1.2 var(--f-body); border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
   .badge-pin.entry .ico { color: var(--slate); }
   .badge-pin.start { background: #FBEBD3; border-color: #D9932B; } .badge-pin.start .ico { color: #B5741A; }
+  /* label to the left of the pin (when another badge sits just to the right) */
+  .badge-pin.left { flex-direction: row-reverse; padding: 5px 7px 5px 10px; transform: translateX(calc(-100% + 32px)); }
   .badge-pin.act { background: var(--moss-soft); } .badge-pin.act .ico { color: var(--forest); }
   .me { position: relative; width: 22px; height: 22px; }
   .me .dot { position: absolute; inset: 3px; border-radius: 50%; background: var(--me); border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.2); }
@@ -308,7 +310,7 @@ const W = {
     walkedLine:(d,k)=>`เดินแล้ว ${d} · ${k} กิโลแคล`, followPink:"เดินตามเส้นสีชมพู", left:d=>`อีก ${d}`, about:e=>`ราว ${e}`,
     golfNote:"อยากแวะสนามไดร์ฟกอล์ฟ ⛳ กดปุ่ม \"สนามกอล์ฟ\" บนแผนที่ จะมีเส้นทางให้",
     modeTitle:"อยากให้ช่วยแนะนำทางเดินไหม?", modeBody:"แต่ละจุดอยู่ห่างกัน จะเดินจุดไหนก่อนก็ได้ ถึงจุดไหนก็ได้ตราจุดนั้น", modeGuided:"แนะนำให้หน่อย", modeGuidedSub:"เส้นประพาไปจุดที่ใกล้ที่สุดทีละจุด", modeFree:"เดินเองอิสระ", modeFreeSub:"แตะหมุดแล้วกด พาไปจุดนี้ เมื่ออยากให้ชี้ทาง",
-    modeGuidedOn:"โหมดแนะนำ · พาไปจุดที่ใกล้ที่สุด", modeFreeOn:"โหมดอิสระ · แตะหมุดเพื่อให้ชี้ทาง", modeLabel:"วิธีเดิน", goThere:"พาไปจุดนี้", goingTo:n=>`กำลังพาไป · ${n}`,
+    modeGuidedOn:"โหมดแนะนำ · พาไปจุดที่ใกล้ที่สุด", modeFreeOn:"โหมดอิสระ · แตะหมุดเพื่อให้ชี้ทาง", modeLabel:"วิธีเดิน", goThere:"พาไปจุดนี้", goingTo:n=>`กำลังพาไป · ${n}`, stopGuide:"เลิกนำทาง", guideOff:"เลิกนำทางแล้ว",
     freeTitle:"เดินชมอิสระ", freeKick:"ถึงจุดไหนก็ได้ตรา", nearest:(n,d)=>`ใกล้สุด: ${n} · ${d}`, guidedKick:n=>`แนะนำ · จุดที่ ${n} (ใกล้สุด)`, targetKick:n=>`กำลังไป · จุดที่ ${n}`, fromYou:"จากคุณ",
     golfBtn:"สนามกอล์ฟ", golfOn:d=>`ทางไปสนามไดร์ฟกอล์ฟ ${d} (ทางเลือก)`, golfArrived:"ถึงสนามไดร์ฟกอล์ฟแล้ว ⛳", golfNeedPos:"กำลังหาตำแหน่งของคุณ เพื่อนำทางไปที่จอดรถสนามกอล์ฟ…", lgApproach:"ไปที่จอดรถ", lgTour:"ทางไปจุดถัดไป", lgGolf:"ไปสนามกอล์ฟ", tourNote:"เดินไปถึงจุดไหน เรื่องเล่าจะเปิดขึ้นเอง", toMap:"แผนที่", arrived2:"ถึงแล้ว!", stampN:n=>`ตราที่ ${n}`,
     share:"แชร์ผลการเดิน", home:"กลับหน้าแรก", shareText:(n,t,d)=>`วันนี้เดินชมสวนบ้านแก้ว ได้ตรา ${n}/${t} ดวง · ${d}`, copied:"คัดลอกข้อความแล้ว",
@@ -324,7 +326,7 @@ const W = {
     walkedLine:(d,k)=>`Walked ${d} · ${k} kcal`, followPink:"Follow the pink line", left:d=>`${d} to go`, about:e=>`about ${e}`,
     golfNote:"Fancy the golf driving range ⛳? Tap \"Golf\" on the map for the way there",
     modeTitle:"Would you like walking suggestions?", modeBody:"The stops are spread out — visit them in any order; you get a stamp at each one you reach.", modeGuided:"Suggest the way", modeGuidedSub:"A dotted line leads to the nearest stop, one at a time", modeFree:"Walk freely", modeFreeSub:"Tap a pin and choose Take me there when you want directions",
-    modeGuidedOn:"Suggested · nearest stop next", modeFreeOn:"Free walk · tap a pin for directions", modeLabel:"How to walk", goThere:"Take me there", goingTo:n=>`Heading to · ${n}`,
+    modeGuidedOn:"Suggested · nearest stop next", modeFreeOn:"Free walk · tap a pin for directions", modeLabel:"How to walk", goThere:"Take me there", goingTo:n=>`Heading to · ${n}`, stopGuide:"Stop directions", guideOff:"Directions off",
     freeTitle:"Free walk", freeKick:"Every stop you reach gets a stamp", nearest:(n,d)=>`Nearest: ${n} · ${d}`, guidedKick:n=>`Suggested · stop ${n} (nearest)`, targetKick:n=>`Heading to · stop ${n}`, fromYou:"from you",
     golfBtn:"Golf", golfOn:d=>`Way to the driving range: ${d} (optional)`, golfArrived:"You have reached the driving range ⛳", golfNeedPos:"Finding your position to guide you to the golf parking…", lgApproach:"To the parking", lgTour:"To the next stop", lgGolf:"To the golf range", tourNote:"Each stop's story opens by itself when you get there", toMap:"Map", arrived2:"Arrived!", stampN:n=>`Stamp ${n}`,
     share:"Share my walk", home:"Back to home", shareText:(n,t,d)=>`I walked Suan Ban Kaew today — ${n}/${t} stamps · ${d}`, copied:"Text copied",
@@ -340,7 +342,7 @@ const W = {
     walkedLine:(d,k)=>`已走 ${d} · ${k} 千卡`, followPink:"沿粉色线走", left:d=>`还有 ${d}`, about:e=>`约 ${e}`,
     golfNote:"想去高尔夫练习场 ⛳？点地图上的「高尔夫」显示路线",
     modeTitle:"需要为你推荐路线吗？", modeBody:"各站点相距较远，可以任意顺序参观，到达任一站点即可获得印章。", modeGuided:"帮我推荐", modeGuidedSub:"虚线依次带你去最近的站点", modeFree:"自由参观", modeFreeSub:"想要指路时，点地图上的站点再选「带我去」",
-    modeGuidedOn:"推荐模式 · 前往最近的站点", modeFreeOn:"自由模式 · 点站点获取指路", modeLabel:"参观方式", goThere:"带我去", goingTo:n=>`正在前往 · ${n}`,
+    modeGuidedOn:"推荐模式 · 前往最近的站点", modeFreeOn:"自由模式 · 点站点获取指路", modeLabel:"参观方式", goThere:"带我去", goingTo:n=>`正在前往 · ${n}`, stopGuide:"取消指路", guideOff:"已取消指路",
     freeTitle:"自由参观", freeKick:"到达任一站点即得印章", nearest:(n,d)=>`最近：${n} · ${d}`, guidedKick:n=>`推荐 · 第 ${n} 站（最近）`, targetKick:n=>`正在前往 · 第 ${n} 站`, fromYou:"距你",
     golfBtn:"高尔夫", golfOn:d=>`前往高尔夫练习场 ${d}（可选）`, golfArrived:"已到达高尔夫练习场 ⛳", golfNeedPos:"正在定位，以便带你去高尔夫停车场…", lgApproach:"前往停车场", lgTour:"前往下一站", lgGolf:"前往高尔夫", tourNote:"走到每一站，故事会自动打开", toMap:"地图", arrived2:"到啦！", stampN:n=>`第 ${n} 枚印章`,
     share:"分享步行记录", home:"返回首页", shareText:(n,t,d)=>`今天漫步班盖花园，集到 ${n}/${t} 枚印章 · ${d}`, copied:"已复制文字",
@@ -456,12 +458,14 @@ const golfChevLayer = L.layerGroup(), golfWalkChev = L.layerGroup();
 const GOLF = ACTIVITIES.find(a => a.route && a.route.length > 1);
 let golfOn = false, golfWalkShown = false, golfKey = "", golfLeft = 0;
 const GOLF_PARK_WAY = "golfpark";
-let golfLayer = null, golfWalk = null, golfLegEdge, golfLegLine, golfHop, GOLF_PARK = null, GOLF_ACCESS = null, golfWalkLen = 0;
+let golfLayer = null, golfWalk = null, golfLegEdge, golfLegLine, golfHop, GOLF_PARK = null, GOLF_ACCESS = null, GOLF_FROM_G1 = null, golfWalkLen = 0, golfParkReached = false;
 if (GOLF){
   GOLF_PARK = GOLF.parking || GOLF.route[0];
   const g1 = (APPROACHES.find(a => a.id === "gate1") || APPROACHES[0]).path, acc = GOLF.access && GOLF.access.length ? GOLF.access : [GOLF_PARK];
   let k = 0; g1.forEach((p,i) => { if (dist(p, acc[0]) < dist(g1[k], acc[0])) k = i; });
   GOLF_ACCESS = g1.slice(k).reverse().concat(dist(g1[k], acc[0]) < 1 ? acc.slice(1) : acc);
+  // from gate 1 itself: forward along the gate-1 road to where the golf road leaves it (no detour via the palace parking)
+  GOLF_FROM_G1 = g1.slice(0, k + 1).concat(dist(g1[k], acc[0]) < 1 ? acc.slice(1) : acc);
   // the same roads the other way round: golf parking → palace parking, used like a gate's way once you parked at golf
   const back = GOLF_ACCESS.slice().reverse();
   APPROACHES.push({ id: GOLF_PARK_WAY, gate: null, gateInfo: { lat: GOLF_PARK[0], lng: GOLF_PARK[1], title: { th: "ที่จอดรถสนามกอล์ฟ", en: "Golf parking", zh: "高尔夫停车场" } }, path: back, len: pathLen(back) });
@@ -485,14 +489,19 @@ function golfRender(){
     return;
   }
   const atPark = !!me && dist(me, GOLF_PARK) <= (CONFIG.golfArriveMeters || 20);
-  const nearWalk = atPark || (!!me && offPath(me, GOLF.route) <= (CONFIG.golfShowMeters || 50));
+  if (atPark || S.parked === "golf") golfParkReached = true;
+  const offWalk = me ? offPath(me, GOLF.route) : Infinity;
+  const nearWalk = atPark || offWalk <= (CONFIG.golfShowMeters || 50);
   if (nearWalk !== golfWalkShown){ golfWalkShown = nearWalk; nearWalk ? golfWalk.addTo(map) : map.removeLayer(golfWalk); }
-  // the leg to the parking: from where you are, along the known roads (hidden once you are at the walking path)
+  // the leg to the parking: from where you are, along the known roads. It stays until you reach the golf parking
+  // (or are clearly on the walking path itself) — being merely "near" the walking path is not enough, because
+  // the gate-1 road runs only ~20 m from it.
+  const onWalk = offWalk <= 12 && offWalk + 5 < offPath(me, GOLF_ACCESS) && offWalk + 5 < offPath(me, GOLF_FROM_G1);
   let leg = [], hop = [];
-  if (me && !nearWalk){
+  if (me && !golfParkReached && !onWalk){
     // either straight onto the golf road, or along another gate's way to the palace parking and then the golf road
     // (every gate's way ends at the palace parking, where the golf road starts) — whichever is shortest in total
-    const opts = [GOLF_ACCESS].concat(APPROACHES.filter(a => a.id !== "gate1" && a.id !== GOLF_PARK_WAY).map(a => a.path.concat(GOLF_ACCESS.slice(1))));
+    const opts = [GOLF_ACCESS, GOLF_FROM_G1].concat(APPROACHES.filter(a => a.id !== "gate1" && a.id !== GOLF_PARK_WAY).map(a => a.path.concat(GOLF_ACCESS.slice(1))));
     let bestCost = Infinity;
     opts.forEach(p => {
       const sn = snapOnPath(me, p), rest = [sn.ll].concat(p.slice(sn.i + 1));
@@ -509,7 +518,7 @@ function golfRender(){
   if (leg.length > 1) drawChevrons(0, m.len, golfChevLayer, 40, m.at); else golfChevLayer.clearLayers();
 }
 function setGolf(on){
-  golfOn = on; golfKey = "";
+  golfOn = on; golfKey = ""; golfParkReached = false;
   if (on){
     golfLayer.addTo(map); S.follow = false;
     const me = myPos();
@@ -533,6 +542,7 @@ const roadBack = (me, target) => dist(me, target);
 const pinIcon = (i, cls) => L.divIcon({ className:"", html:`<div class="pin ${cls}">${cls === "v" ? "✓" : i+1}</div>`, iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-16] });
 const markers = STOPS.map((s,i) => {
   const m = L.marker([s.lat,s.lng], { icon: pinIcon(i, ""), keyboard:true, title: pick(s.title) }).addTo(map);
+  // tapping a pin only opens the popup; navigation starts when the "พาไปจุดนี้" button is pressed
   m.bindPopup(() => {
     const d = document.createElement("div");
     d.innerHTML = `<div class="t-caps">${esc(w().stopN(i+1))} · ${esc(pick(s.kicker))}</div><div class="t-h3 tw-mb-2">${esc(pick(s.title))}</div>`;
@@ -541,7 +551,9 @@ const markers = STOPS.map((s,i) => {
     d.appendChild(b);
     if (!S.visited.has(s.id)){
       const g = document.createElement("button"); g.className = "btn btn-card btn-sm tw-ml-2"; g.style.setProperty("--bs-btn-padding-y",".35rem");
-      g.textContent = w().goThere; g.onclick = () => { map.closePopup(); setTarget(i); };
+      const on = S.targetManual && S.target === i;
+      g.textContent = on ? w().stopGuide : w().goThere;
+      g.onclick = () => { map.closePopup(); on ? clearTarget() : setTarget(i); };
       d.appendChild(g);
     }
     return d;
@@ -552,10 +564,12 @@ const markers = STOPS.map((s,i) => {
 /* entrance (not a stop) and activities (not part of the tour) */
 const badgeIcon = (cls, ic, label) => L.divIcon({ className:"", html:`<div class="badge-pin ${cls}">${icon(ic, 16)}<span>${esc(label)}</span></div>`, iconSize:null, iconAnchor:[16,16], popupAnchor:[0,-16] });
 const gateShort = g => pick(g.title).split("·")[0].trim();   // "ประตู 3 · ฝั่ง…" → "ประตู 3"
-const gateMarkers = GATES.map(g => L.marker([g.lat, g.lng], { icon: badgeIcon("entry", "park", gateShort(g)), zIndexOffset:-100 }).addTo(map)
+// a gate with a parking badge just east of it (gate 1 ↔ golf parking, ~55 m) gets its label on the left so the two don't overlap
+const gateCls = g => "entry" + ([GOLF_PARK, START && [START.lat, START.lng]].some(p => p && p[1] > g.lng && dist(p, [g.lat, g.lng]) < 200) ? " left" : "");
+const gateMarkers = GATES.map(g => L.marker([g.lat, g.lng], { icon: badgeIcon(gateCls(g), "park", gateShort(g)), zIndexOffset:-100 }).addTo(map)
   .bindPopup(() => `<div class="t-h3">${esc(pick(g.title))}</div><div class="t-small">${esc(pick(g.text))}</div>`));
 const nearestGate = ll => GATES.reduce((b, g) => dist(ll, [g.lat, g.lng]) < dist(ll, [b.lat, b.lng]) ? g : b);
-const startMarker = START ? L.marker([START.lat, START.lng], { icon: badgeIcon("start", "park", pick(START.title)), zIndexOffset:-50 }).addTo(map)
+const startMarker = START ? L.marker([START.lat, START.lng], { icon: badgeIcon("start", "park", pick(START.short || START.title)), zIndexOffset:-50 }).addTo(map)
   .bindPopup(() => `<div class="t-h3">${esc(pick(START.title))}</div><div class="t-small">${esc(pick(START.text))}</div>`) : null;
 const actMarkers = ACTIVITIES.map(a => L.marker([a.lat, a.lng], { icon: badgeIcon("act", a.type, t("golfShort")), zIndexOffset:-100 }).addTo(map)
   .bindPopup(() => `<div class="t-caps">${esc(t("activity"))}</div><div class="t-h3">${esc(pick(a.title))}</div><div class="t-small">${esc(pick(a.text))}</div><div class="t-small" style="color:var(--slate)">${esc(pick(a.info))}</div>`));
@@ -564,8 +578,8 @@ const golfParkMarker = GOLF_PARK ? L.marker(GOLF_PARK, { icon: badgeIcon("start"
   .bindPopup(() => `<div class="t-h3">${esc(t("golfPark"))}</div><div class="t-small">${esc(t("golfParkText"))}</div>`) : null;
 function refreshBadges(){
   if (golfParkMarker) golfParkMarker.setIcon(badgeIcon("start", "park", t("golfPark")));
-  gateMarkers.forEach((m,i) => m.setIcon(badgeIcon("entry", "park", gateShort(GATES[i]))));
-  if (startMarker) startMarker.setIcon(badgeIcon("start", "park", pick(START.title)));
+  gateMarkers.forEach((m,i) => m.setIcon(badgeIcon(gateCls(GATES[i]), "park", gateShort(GATES[i]))));
+  if (startMarker) startMarker.setIcon(badgeIcon("start", "park", pick(START.short || START.title)));
   actMarkers.forEach((m,i) => m.setIcon(badgeIcon("act", ACTIVITIES[i].type, t("golfShort"))));
 }
 
@@ -1111,11 +1125,14 @@ function showLeg(i){
   const pts = [[STOPS[i].lat, STOPS[i].lng]]; const me = myPos(); if (me) pts.push(me);
   map.fitBounds(L.latLngBounds(pts), { paddingTopLeft:[40,120], paddingBottomRight: panelPad(), maxZoom:18 });
 }
-function setTarget(i){
+// a picked stop: the dotted line leads there from wherever you are (also before the parking), until you reach it
+function setTarget(i, fromPin){
   S.target = i; S.targetManual = true; S.follow = false;
+  if (!S.pos && S.source !== "sim" && watchId == null) startGps();   // the line needs your position
   toast(w().goingTo(pick(STOPS[i].title)));
-  render(); showLeg(i);
+  render(); if (!fromPin) showLeg(i);   // from a pin tap: don't move the map under the popup
 }
+function clearTarget(){ S.target = null; S.targetManual = false; toast(w().guideOff); render(); }
 function setWalkMode(m, quiet){
   S.walkMode = m; store.set("walkMode", m);
   if (!S.targetManual) S.target = null;
@@ -1148,7 +1165,7 @@ function render(){
   golfRender();   // first: arriving at the range turns the golf button off
   const x = w();
   document.title = pick(SITE.title);
-  const tour = inTour(), cur = tour ? targetIndex() : -1, allDone = S.visited.size === STOPS.length;
+  const tour = inTour(), cur = tour || S.targetManual ? targetIndex() : -1, allDone = S.visited.size === STOPS.length;
   const active = S.mode === "running" || S.mode === "paused";
 
   // map buttons — just two, with words
@@ -1196,18 +1213,20 @@ function render(){
   if (!tour && !nearApproach()){
     // not near any gate's way (or no position yet): no line at all
     if (nowKey !== "none"){ nowKey = "none"; nowLine.setLatLngs([]); chevLayer.clearLayers(); }
-    guideLine.setLatLngs([]);
+    const me = myPos();
+    guideLine.setLatLngs(cur >= 0 && me ? [me, [STOPS[cur].lat, STOPS[cur].lng]] : []);
   } else if (!tour){
     const legStart = Math.min(APPROACH_LEN, prog), key = "a" + APPROACH_I + ":" + Math.round(legStart / 4);
     if (key !== nowKey){ nowKey = key; nowLine.setLatLngs(routeBetween(legStart, APPROACH_LEN)); drawChevrons(legStart, APPROACH_LEN); }
-    guideLine.setLatLngs([]);
+    // a picked stop on the way in: pink road to the parking, then dotted from the parking to the stop
+    guideLine.setLatLngs(cur >= 0 && START ? [[START.lat, START.lng], [STOPS[cur].lat, STOPS[cur].lng]] : []);
   } else {
     if (nowKey !== "tour"){ nowKey = "tour"; nowLine.setLatLngs([]); chevLayer.clearLayers(); }
     // dotted line only appears once you are near a stop: to the target if it is close, otherwise to the nearest unvisited stop that is
     const from = myPos(), near = CONFIG.guideShowMeters || 50;
     let g = -1;
     if (from){
-      if (cur >= 0 && dist(from, [STOPS[cur].lat, STOPS[cur].lng]) <= near) g = cur;
+      if (cur >= 0 && (S.targetManual || dist(from, [STOPS[cur].lat, STOPS[cur].lng]) <= near)) g = cur;   // a picked stop: always
       else { const k = nearestUnvisited(from); if (k >= 0 && dist(from, [STOPS[k].lat, STOPS[k].lng]) <= near) g = k; }
     }
     guideLine.setLatLngs(g >= 0 ? [from, [STOPS[g].lat, STOPS[g].lng]] : []);
@@ -1220,7 +1239,7 @@ function render(){
   const tk = cur + lang + tour + allDone;
   if (tk !== thumbKey){
     thumbKey = tk;
-    $("#nThumb").innerHTML = tour && cur >= 0 ? `<div class="nthumb"><div class="polaroid sm">${photoHTML(STOPS[cur])}</div></div>`
+    $("#nThumb").innerHTML = cur >= 0 ? `<div class="nthumb"><div class="polaroid sm">${photoHTML(STOPS[cur])}</div></div>`
       : `<div class="nthumb icon">${icon(allDone ? "check" : "pin", 28)}</div>`;
   }
   // distance left on the way to the parking = back onto the road, then along it
@@ -1237,7 +1256,7 @@ function render(){
   if (allDone){
     $("#nKick").textContent = x.stampsOf(STOPS.length, STOPS.length);
     $("#nTitle").textContent = x.allDone; sub.textContent = ""; note.textContent = "";
-  } else if (!tour){
+  } else if (!tour && cur < 0){
     // step 1: just get to the parking (tour start) — navigation only, no stop yet
     $("#nKick").textContent = x.followPink;
     $("#nTitle").textContent = t("goToPalace");
@@ -1258,7 +1277,10 @@ function render(){
     $("#nTitle").textContent = pick(s.title);
     if (!S.pos) sub.textContent = (S.mode === "running" && S.source === "gps") ? x.locating : x.idle;
     else {
-      const d = dist(myPos(), [s.lat,s.lng]);
+      // before the parking, on a gate's way: the rest of that road, then on to the stop
+      const viaPark = !tour && nearApproach() && START;
+      const d = viaPark ? (S.snap.off <= CONFIG.offRouteMeters ? 0 : dist(myPos(), S.snap.ll)) + Math.max(0, APPROACH_LEN - S.snap.along) + dist([START.lat, START.lng], [s.lat,s.lng])
+                        : dist(myPos(), [s.lat,s.lng]);
       if (!testing()) { big.textContent = x.left(fmtDist(d)); sub.textContent = x.about(fmtEta(d)) + " · " + x.accuracy(S.pos.acc); }
     }
   } else {

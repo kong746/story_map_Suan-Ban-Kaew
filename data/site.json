@@ -59,6 +59,11 @@
       "en": "Parking · tour start",
       "zh": "停车场 · 导览起点"
     },
+    "short": {
+      "th": "ที่จอดรถ",
+      "en": "Parking",
+      "zh": "停车场"
+    },
     "text": {
       "th": "จอดรถตรงนี้ แล้วเดินชมจุดไหนก่อนก็ได้ ถึงจุดไหนก็ได้ตราจุดนั้น หรือให้แอปแนะนำจุดที่ใกล้ที่สุดให้",
       "en": "Park here, then visit the stops in any order — each one you reach gets a stamp, or let the app suggest the nearest.",
