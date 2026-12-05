@@ -28,14 +28,11 @@
 <main>
   <!-- ============ Hero ============ -->
   <section class="wrap wrap-wide tw-pt-2 tw-pb-10">
-    <!-- โลโก้ สวนบ้านแก้ว Story Map · มรภ.รำไพพรรณี -->
-    <img src="images/logo.webp" alt="สวนบ้านแก้ว Story Map · มหาวิทยาลัยราชภัฏรำไพพรรณี จังหวัดจันทบุรี" class="tw-block tw-mx-auto tw-mb-6" width="720" height="603"
-         style="width:min(82vw,380px);height:auto;filter:drop-shadow(0 6px 14px rgba(31,42,36,.18))">
     <div class="tw-grid lg:tw-grid-cols-2 tw-gap-8 lg:tw-gap-14 tw-items-center">
       <!-- ปกสมุด: รูปโพลารอยด์ลายเส้นพระตำหนัก -->
       <div class="lg:tw-order-2 tw-relative tw-mx-3 tw-mt-4 tilt-l">
         <span class="tape" style="top:-12px;left:50%;margin-left:-46px;transform:rotate(3deg)"></span>
-        <div class="polaroid"><div id="coverArt" style="background:#FBF6EC" class="tw-px-2 tw-pt-2"></div><div class="cap" data-i18n="coverCap"></div></div>
+        <div class="polaroid"><div id="coverArt" style="background:#FBF6EC"></div><div class="cap" data-i18n="coverCap"></div></div>
       </div>
 
       <div class="lg:tw-order-1">
@@ -164,7 +161,7 @@ BK_READY.then(function(){
     $("#mKcal").textContent = "~" + Math.round(TOTAL/1000*CONFIG.kcalPerKm);
     $("#mStops").textContent = STOPS.length;
   }
-  $("#coverArt").innerHTML = coverArt();
+  $("#coverArt").innerHTML = `<img src="images/cover.webp" alt="${esc(t("coverCap"))}" width="1080" height="600" class="tw-block tw-w-full tw-h-auto">`;
   onLang(() => { document.title = pick(SITE.title); renderTimeline(); });
   renderStats();
   applyI18n();
