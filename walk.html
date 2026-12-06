@@ -207,7 +207,7 @@
     </div>
     <div class="tw-relative tw-mx-3 tw-mt-3 tilt-l">
       <span class="tape" style="top:-12px;left:50%;margin-left:-46px;transform:rotate(3deg)"></span>
-      <div class="polaroid"><div id="readyArt" style="background:#FBF6EC" class="tw-px-2 tw-pt-2"></div><div class="cap" data-i18n="coverCap"></div></div>
+      <div class="polaroid"><div id="readyArt" style="background:#FBF6EC"></div><div class="cap" data-i18n="coverCap"></div></div>
     </div>
     <div>
       <p class="hand tw-mb-0" style="color:var(--pink);font-size:1.2rem" data-i18n="readyScript"></p>
@@ -915,7 +915,7 @@ map.on("dragstart", () => { if (S.follow){ S.follow = false; render(); } });
 
 /* ---------- ready overlay ---------- */
 const ready = $("#ready");
-$("#readyArt").innerHTML = coverArt();
+$("#readyArt").innerHTML = `<img src="images/cover.webp" alt="${esc(t("coverCap"))}" width="1080" height="600" class="tw-block tw-w-full tw-h-auto">`;
 // one tap asks for everything: location + compass (iOS only allows the compass prompt inside a tap)
 $("#rGo").onclick = () => { ready.hidden = true; goGps(); toggleCompass(true); };
 $("#rSim").onclick = () => { ready.hidden = true; startSim(); };
