@@ -16,7 +16,7 @@
     "golfArriveMeters": 20,
     "offRouteMeters": 40,
     "maxAccuracy": 35,
-    "farFromStart": 1500,
+    "campusMeters": 200,
     "simSpeedup": 6
   },
   "gates": [
