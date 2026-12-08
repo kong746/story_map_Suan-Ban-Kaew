@@ -187,6 +187,7 @@
   </div>
   <div class="t-small tw-mt-1" id="nSub"></div>
   <a class="btn btn-forest tw-w-full tw-mt-3" id="bMaps" target="_blank" rel="noopener" hidden></a>
+  <button type="button" class="btn tw-w-full tw-mt-3" id="bNav" hidden></button>
   <div class="collapsible">
     <div class="track-pink tw-mt-2"><i id="prog"></i></div>
     <div class="note tw-mt-3 tw-mx-1" style="transform:rotate(-1deg)" id="nNote"></div>
@@ -272,6 +273,21 @@
       <div class="tw-grid tw-gap-2.5">
         <button type="button" class="btn btn-forest" id="mGuided"></button>
         <button type="button" class="btn btn-card" id="mFree"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- outside the campus, right after location is allowed: navigate there? -->
+<div class="modal fade" id="navAsk" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="naTitle">
+  <div class="modal-dialog modal-dialog-centered tw-px-3">
+    <div class="modal-content tw-p-6 tw-text-center">
+      <div class="tw-mx-auto tw-mb-3 tw-w-16 tw-h-16 tw-rounded-full tw-grid tw-place-items-center" style="background:var(--moss-soft);color:var(--forest)" data-icon="pin" data-size="30"></div>
+      <h2 class="t-h2 tw-mb-2" id="naTitle" data-i18n="navAskTitle"></h2>
+      <p class="t-small tw-mb-4" data-i18n="navAskBody"></p>
+      <div class="tw-grid tw-gap-2.5">
+        <button type="button" class="btn btn-forest" id="naYes" data-i18n="navYes"></button>
+        <button type="button" class="btn btn-card" id="naNo" data-i18n="navNo"></button>
       </div>
     </div>
   </div>
@@ -387,7 +403,7 @@ const TOUR_COLOR = "#D9932B", GOLF_COLOR = "#4E7A3C";
 // several gates, each with its own way to the parking (APPROACHES). All of them stay hidden; a way only
 // appears when you are near it (config.approachShowMeters), and only the one you are on (nearest one)
 const approachLayer = L.layerGroup().addTo(map);
-// two navigation systems: outside the campus → Google Maps (plain link, free, no API key) to the nearest gate;
+// two navigation systems: outside the campus → a driving line to a gate from OSRM (OpenStreetMap roads, free, no API key);
 // inside → our own lines. "Inside" = within config.campusMeters of any of our paths or stops.
 let outside = false;
 function updateOutside(ll, acc){
@@ -397,10 +413,115 @@ function updateOutside(ll, acc){
   const was = outside;
   outside = d > (was ? lim - 50 : lim);
   if (was && !outside) toast(t("inCampus"));
+  if (!outside){ clearOut(); if (navModalOn) navM.hide(); } else followOut(ll, acc);
 }
 // destination only: Google Maps itself uses the phone's position as the start, we never send it
 const gateMapsUrl = g => `https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}`;
-const outGate = () => golfOn ? GATES[0] : nearestGate(myPos());   // the golf road starts from gate 1
+const outGate = () => outR ? outR.gate : golfOn ? GATES[0] : nearestGate(myPos());   // the golf road starts from gate 1
+
+/* ---------- the way to the campus (outside only) ----------
+   Asked once, then again only when you leave the line. outR.pts is always the part still ahead of you. */
+const OUT_URL = "https://routing.openstreetmap.de/routed-car/route/v1/driving/", OUT_COLOR = "#2B6CB0";
+const outEdge = L.polyline([], { color:"#FFFCF5", weight:11, opacity:.9, lineCap:"round", lineJoin:"round", interactive:false }).addTo(map);
+const outLine = L.polyline([], { color:OUT_COLOR, weight:6, lineCap:"round", lineJoin:"round", interactive:false }).addTo(map);
+let outR = null, outBusy = false, outFail = false, outNext = 0, outTimer = null, outShown = false, outSeq = 0, outBack = null;
+let outOffs = 0, outRe = false;   // fixes in a row off the line · recalculating now
+function drawOut(){ const p = outR ? outR.pts : []; outEdge.setLatLngs(p); outLine.setLatLngs(p); outLine.setStyle({ opacity: outRe ? .35 : 1 }); }
+// the visitor decides: nothing is sent to the routing service until they say yes
+let navWant = null;   // null = not asked yet · true / false = their answer (for this visit to the page)
+const navM = bootstrap.Modal.getOrCreateInstance("#navAsk");
+function setNav(on){
+  navWant = on; navM.hide(); clearOut();
+  if (on && outside && myPos()) followOut(myPos(), S.pos.acc);
+  render();
+}
+let navModalOn = false;
+$("#navAsk").addEventListener("shown.bs.modal", () => { navModalOn = true; if (navWant !== null || !outside) navM.hide(); });   // answered / entered during the fade-in
+$("#navAsk").addEventListener("hidden.bs.modal", () => { navModalOn = false; });
+$("#naYes").onclick = () => setNav(true);
+$("#naNo").onclick = () => setNav(false);
+$("#bNav").onclick = () => setNav(!navWant);
+function clearOut(){
+  outSeq++; clearTimeout(outTimer); clearTimeout(outBack); outTimer = null; outR = null; outBusy = outFail = outShown = outRe = false; outOffs = 0; drawOut();
+}
+const outLen = p => { let s = 0; for (let i = 1; i < p.length; i++) s += dist(p[i-1], p[i]); return s; };
+function followOut(ll, acc){
+  if (!navWant){ if (navWant === null && !document.querySelector(".modal.show")) navM.show(); return; }
+  if (outR && outR.golf !== golfOn) outR = null;   // golf button switched: other gate
+  if (outR){
+    // only look at the next 600 m, so the other side of a road after a U-turn is not mistaken for this one
+    let n = 1, len = 0;
+    while (n < outR.pts.length - 1 && len < 600){ len += dist(outR.pts[n-1], outR.pts[n]); n++; }
+    const sn = snapOnPath(ll, outR.pts.slice(0, n + 1));
+    // missed a turn / took another road: two fixes in a row off the line (one poor GPS fix is not enough), or one far off
+    const lim = 35 + Math.min(acc || 0, 40);
+    outOffs = sn.off > lim ? outOffs + 1 : 0;
+    if (outOffs === 1 && sn.off <= 100 + Math.min(acc || 0, 100) && S.source === "gps") return;
+    if (!outOffs){
+      if (outRe && !outBusy){ clearTimeout(outTimer); outTimer = null; outRe = outFail = false; }   // came back by yourself
+      outR.pts = [sn.ll].concat(outR.pts.slice(sn.i + 1)); outR.left = outLen(outR.pts) * outR.k; drawOut(); return;
+    }
+  }
+  if (outR && !outRe){ outRe = true; toast(t("outRe")); }
+  drawOut(); askOut();   // left the line: compare the gates again
+}
+async function askOut(){
+  if (outBusy || outTimer) return;
+  const wait = outNext - Date.now();
+  if (wait > 0){ outTimer = setTimeout(() => { outTimer = null; if (outside && myPos()) followOut(myPos(), 0); }, wait); return; }   // be gentle with the free service
+  outBusy = true; const seq = ++outSeq, golf = golfOn, me = myPos() || [S.pos.lat, S.pos.lng];
+  const gates = golf ? [GATES[0]] : GATES;
+  // already driving: start the new way in the direction of travel, instead of "turn around here"
+  const head = outR && S.source === "gps" && S.moveHeading != null ? `&bearings=${Math.round(S.moveHeading) % 360},60;` : "";
+  let best = null;
+  const tries = gates.map(g => [g, head]);
+  for (let i = 0; i < tries.length; i++){
+    if (i) await new Promise(r => setTimeout(r, 1100));   // at most one request a second
+    if (seq !== outSeq) return;
+    try {
+      const [g, hd] = tries[i], ac = new AbortController(), kill = setTimeout(() => ac.abort(), 12000);
+      const j = await fetch(`${OUT_URL}${me[1].toFixed(5)},${me[0].toFixed(5)};${g.lng},${g.lat}?overview=full&geometries=geojson&steps=true${hd}`, { signal: ac.signal, referrerPolicy:"origin" })
+        .then(r => r.json()).finally(() => clearTimeout(kill));
+      if (j.code === "NoSegment" && hd) tries.push([g, ""]);   // no road that way round: any direction
+      const r = j.code === "Ok" && j.routes[0];
+      if (r && r.geometry.coordinates.length > 1 && (!best || r.duration < best.sec)){
+        const pts = r.geometry.coordinates.map(c => [c[1], c[0]]);
+        let rem = r.distance;   // rem = metres left to the gate when each turn comes
+        const steps = r.legs[0].steps.map(s => { const o = { rem, name: s.name, type: s.maneuver.type, mod: s.maneuver.modifier || "" }; rem -= s.distance; return o; });
+        best = { gate: g, golf, pts, steps, sec: r.duration, total: r.distance, left: r.distance, k: r.distance / (outLen(pts) || 1) };
+      }
+    } catch(e){ console.warn("[route]", e); }
+  }
+  if (seq !== outSeq) return;
+  outBusy = false; outFail = !best; outNext = Date.now() + (best ? 5000 : outR ? 10000 : 30000);
+  if (!outside || golf !== golfOn){ render(); return; }
+  if (best){
+    const now = myPos();
+    outR = best; outRe = false; outOffs = 0; drawOut();
+    map.attributionControl.addAttribution('<a href="https://routing.openstreetmap.de/about.html">FOSSGIS/OSRM</a>');
+    if (!outShown){ outShown = true; showOut(); }
+    if (now && dist(now, me) > 3) followOut(now, S.pos.acc);   // moved while waiting
+  } else { if (outR && outR.golf !== golfOn) outR = null; drawOut(); askOut(); }   // try again in a while
+  render();
+}
+// whole way on screen for a few seconds, then back to following you (unless you move the map yourself)
+function showOut(){
+  if (!outR) return;
+  S.follow = false; clearTimeout(outBack);
+  map.fitBounds(L.latLngBounds(outR.pts), { paddingTopLeft:[40,120], paddingBottomRight: panelPad() });
+  outBack = setTimeout(() => { if (outside && outR && myPos() && S.source !== "drag"){ S.follow = true; map.setView(myPos(), 16); render(); } }, 5000);
+}
+map.on("dragstart", () => clearTimeout(outBack));
+map.getContainer().addEventListener("wheel", () => clearTimeout(outBack), { passive:true });
+map.getContainer().addEventListener("touchstart", () => clearTimeout(outBack), { passive:true });
+// the next turn, in words
+function outTurn(){
+  const s = outR.steps.find((s, i) => i && s.type !== "new name" && s.rem < outR.left - 5);
+  if (!s || s.type === "arrive") return { text: t("tnArrive", { g: gateShort(outR.gate) }), d: outR.left };
+  const k = /roundabout|rotary/.test(s.type) ? "tnRound" : s.mod === "uturn" ? "tnUturn" : /left/.test(s.mod) ? (/slight/.test(s.mod) ? "tnKeepL" : "tnLeft")
+    : /right/.test(s.mod) ? (/slight/.test(s.mod) ? "tnKeepR" : "tnRight") : "tnStraight";
+  return { text: t(k) + (s.name && k !== "tnUturn" ? " · " + s.name : ""), d: outR.left - s.rem };
+}
 let approachPicked = false, approachShown = -1;
 const nearApproach = () => { const me = myPos(); return approachPicked && !inTour() && !golfOn && S.parked !== "palace" && !!me && offPath(me, APPROACH) <= (CONFIG.approachShowMeters || 60); };
 function drawApproach(){
@@ -740,7 +861,7 @@ function startGps(){
   );
   return true;
 }
-// back from the Google Maps app: check at once whether we are inside now
+// back from another app (or a locked screen): check at once whether we are inside now
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || !outside || S.source !== "gps" || watchId == null) return;
   navigator.geolocation.getCurrentPosition(p => { if (S.source === "gps") onPosition(p.coords.latitude, p.coords.longitude, Math.round(p.coords.accuracy)); },
@@ -867,7 +988,7 @@ $("#bEnd").onclick = () => { if (S.mode === "running" || S.mode === "paused") co
 $("#bList").onclick = showList;
 $("#nextRow").onclick = () => {
   if (panelEl._dragged) return;
-  if (farAway) { window.open(gateMapsUrl(outGate()), "_blank", "noopener"); return; }
+  if (farAway) { navWant ? showOut() : setNav(true); return; }
   const c = targetIndex(); if (c >= 0) openStop(c); else if (inTour()) showList();
 };
 $("#bSim").onclick = () => simTimer ? (stopSim(), S.mode === "running" && pauseRun(), render()) : startSim();
@@ -1183,7 +1304,7 @@ function progressAlong(){
   if (!S.snap || !S.pos || S.mode === "idle") return 0;
   return S.snap.off <= CONFIG.offRouteMeters ? S.snap.along : 0;
 }
-let farAway = false;   // outside the campus → the next-stop card opens Google Maps instead
+let farAway = false;   // outside the campus → the next-stop card shows the way to the gate
 const btnIco = (name, label) => `${icon(name, 18)}<span>${esc(label)}</span>`;
 let nowKey = "", thumbKey = "";
 function render(){
@@ -1202,6 +1323,7 @@ function render(){
   $("#bSim").classList.toggle("on", !!simTimer);
   if (facVisible) renderFacChips();
   $("#legend").innerHTML = `<span><i style="border-color:var(--pink)"></i>${esc(x.lgApproach)}</span><span><i style="border-color:var(--pink);border-top-style:dotted;opacity:.7"></i>${esc(x.lgTour)}</span>`
+    + (outside && navWant ? `<span><i style="border-color:${OUT_COLOR}"></i>${esc(t("lgOut"))}</span>` : "")
     + (golfOn ? `<span><i style="border-color:${GOLF_COLOR};border-top-style:dashed"></i>${esc(x.lgGolf)}</span>` : "");
 
   // top bar: step 1 = go to the parking · step 2 = stamp row (any order)
@@ -1257,13 +1379,16 @@ function render(){
     guideLine.setLatLngs(g >= 0 ? [from, [STOPS[g].lat, STOPS[g].lng]] : []);
   }
 
-  if (outside) guideLine.setLatLngs([]);   // Google Maps leads the way until you are inside
+  if (outside) guideLine.setLatLngs([]);   // the blue line leads the way until you are inside
 
   // next-stop card
   const big = $("#nBig"), sub = $("#nSub"), note = $("#nNote");
   sub.classList.remove("warn"); big.textContent = "";
   farAway = outside && !!S.pos && !allDone;
-  const bMaps = $("#bMaps"); bMaps.hidden = !farAway;
+  const bMaps = $("#bMaps"); bMaps.hidden = !farAway || !outFail;   // Google Maps link: only if our line cannot be loaded
+  const bNav = $("#bNav"); bNav.hidden = !farAway;
+  bNav.classList.toggle("btn-forest", !navWant); bNav.classList.toggle("btn-card", !!navWant);
+  bNav.innerHTML = btnIco(navWant ? "stop" : "pin", t(navWant ? "navStop" : "navYes"));
   const tk = cur + lang + tour + allDone;
   if (tk !== thumbKey){
     thumbKey = tk;
@@ -1286,10 +1411,17 @@ function render(){
     $("#nTitle").textContent = x.allDone; sub.textContent = ""; note.textContent = "";
   } else if (farAway){
     const g = outGate();
-    $("#nKick").textContent = t("outKick");
-    $("#nTitle").textContent = t("outTitle", { g: gateShort(g) });
-    sub.textContent = t("outSub"); note.textContent = "";
-    if (!testing()) big.textContent = x.left(fmtDist(dist(myPos(), [g.lat, g.lng])));
+    $("#nKick").textContent = t(navWant ? "outKick" : "outKickOff", { g: gateShort(g) }); note.textContent = "";
+    if (outR){
+      const n = outTurn();
+      $("#nTitle").textContent = n.text;
+      big.textContent = fmtDist(n.d);
+      if (outRe) { $("#nTitle").textContent = t("outRe"); big.textContent = ""; sub.textContent = outFail ? t("outFail") : t("outWait"); sub.classList.add("warn"); }
+      else sub.textContent = t("outSub", { d: fmtDist(outR.left), m: Math.max(1, Math.round(outR.sec * outR.left / outR.total / 60)) });
+    } else {
+      $("#nTitle").textContent = t("outTitle", { g: gateShort(g) });
+      sub.textContent = t(!navWant ? "outOff" : outFail ? "outFail" : "outWait");
+    }
     bMaps.href = gateMapsUrl(g); bMaps.innerHTML = btnIco("pin", t("openMaps"));
   } else if (!tour && cur < 0){
     // step 1: just get to the parking (tour start) — navigation only, no stop yet
