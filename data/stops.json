@@ -21,7 +21,7 @@
       "zh": "1950年6月20日，拉玛七世王后兰派芭妮（时年46岁）从沙巴吞宫迁居尖竹汶。宫务大臣他威旺·他万萨少将为她寻得土地687莱（今为730莱3安）。最初约三年，王后住在茅草顶的竹屋里，之后才建起这座大寝宫（Thao Villa）。建造需要大量砖块，从布阿通购买每块2泰铢且运输困难，于是王后从国外订购制砖机，自建砖窑，并在砖上印上\"ส บ ก\"（班盖花园）字样。1968年王后永久迁回素可泰宫。这片土地后来要成为尖竹汶师范学院，价值3600万泰铢，王后只收1800万，并说：\"我只要一半，另一半捐给教育。\""
     },
     "audio": {
-      "th": "sound/rambhai_barni_suan_ban_kaeo_history.wav"
+      "th": "sound/rambhai_barni_suan_ban_kaeo_history.wav", "en": "sound/EN/suan_ban_kaeo_history_en.wav", "zh": "sound/zn/suan_ban_kaeo_history_zh.wav"
     },
     "facts": {
       "th": [
@@ -70,7 +70,7 @@
       "zh": "拉玛七世王后兰派芭妮的纪念像。王后曾居住于班盖花园宫，大学亦以她的名字命名。塑像由艺术厅副厅长萨罗·扎拉设计，2000年2月14日安放于基座上，2000年7月24日由诗琳通公主主持揭幕。请留意塑像后方栏杆上的圆形装饰和座垫上的花纹——\"阳光穿透云层\"的图案，正是\"兰派芭妮\"这个名字的含义。像前设有供参拜者诵读的礼敬词牌。"
     },
     "audio": {
-      "th": "sound/rambhai_barni_monument_formal_faster.wav"
+      "th": "sound/rambhai_barni_monument_formal_faster.wav", "en": "sound/EN/queen_monument_en.wav", "zh": "sound/zn/queen_monument_zh.wav"
     },
     "facts": {
       "th": ["เปิด 24 ก.ค. 2543", "ลายลำแสงพระอาทิตย์ = ความหมายของพระนาม", "มีป้ายคำกล่าวบูชา"],
@@ -106,7 +106,7 @@
       "zh": "尖竹汶民俗博物馆设在敦凯寝宫内，介绍尖竹汶的地方生活。与这座宫殿相关的一个故事是\"尖竹汶草席\"：兰派芭妮王后曾去观看越南寺修女编织草席，之后将其发展为\"乡村工业\"，商标是一个挑着箩筐的人，民间称之为\"王后草席\"。"
     },
     "audio": {
-      "th": "sound/chanthaburi_folk_museum.wav"
+      "th": "sound/chanthaburi_folk_museum.wav", "en": "sound/EN/folk_museum_en.wav", "zh": "sound/zn/folk_museum_zh.wav"
     },
     "facts": {
       "th": [
@@ -154,7 +154,7 @@
       "zh": "敦凯寝宫又称红色寝宫，门前的牌子按其颜色称为\"红寝宫\"。长长的屋顶分成数段相连。老照片记录了这里的家庭生活：寝宫前的边三轮摩托车和白色木栅栏。如今这里是尖竹汶民俗博物馆所在地。"
     },
     "audio": {
-      "th": "sound/don_khae_villa.wav"
+      "th": "sound/don_khae_villa.wav", "en": "sound/EN/don_khae_en.wav", "zh": "sound/zn/don_khae_zh.wav"
     },
     "facts": {
       "th": ["Red Villa · พระตำหนักแดง", "ปัจจุบันเป็นพิพิธภัณฑ์"],
@@ -190,7 +190,7 @@
       "zh": "红屋是宫中\"最早的三座房屋\"之一，与灰屋、绿屋并列，是整栋漆成红色的高脚木屋。当年宫殿周围都是农地。农业专家西提蓬·格里达功亲王建议王后试种西瓜、泰国甜瓜和哈密瓜约8莱，收成很好，尤其是西瓜又大又重，有张照片里的邦佩西瓜重达12公斤。这些瓜只供王后食用和分送他人，从不出售。"
     },
     "audio": {
-      "th": "sound/daeng_house_watermelon.wav"
+      "th": "sound/daeng_house_watermelon.wav", "en": "sound/EN/daeng_house_en.wav", "zh": "sound/zn/daeng_house_zh.wav"
     },
     "facts": {
       "th": ["เรือนชุดแรก 3 หลัง", "แตงโมบางเปิด 12 กก."],
@@ -226,7 +226,7 @@
       "zh": "灰屋是\"最早的三座房屋\"之一，漆成灰色的高脚木屋，屋前有砖砌台阶。兰派芭妮王后在班盖花园的生活简朴且事事亲力亲为。身边的人回忆：\"王后曾亲自驾驶拖拉机、割草；种稻时亲自收割、碾米；还亲手种花生、收花生。\""
     },
     "audio": {
-      "th": "sound/thao_house_narration.wav"
+      "th": "sound/thao_house_narration.wav", "en": "sound/EN/thao_house_en.wav", "zh": "sound/zn/thao_house_zh.wav"
     },
     "facts": {
       "th": ["เรือนชุดแรก 3 หลัง", "ทรงขับแทรคเตอร์เอง"],
@@ -262,7 +262,7 @@
       "zh": "绿屋是漆成绿色的高脚木屋，屋前有长长的走廊，是\"最早的三座房屋\"中的第三座。环顾四周，可以看到王后亲手种下的树木：桃花心木、腊肠树、老鸦烟筒花、紫薇、大花紫薇、凤凰木、黄钟花等乔木；鸡蛋花、九里香、格力豆等灌木；以及炮仗花、蓝花藤、翡翠葛等攀缘植物。"
     },
     "audio": {
-      "th": "sound/khieo_house_narration.wav"
+      "th": "sound/khieo_house_narration.wav", "en": "sound/EN/khieo_house_en.wav", "zh": "sound/zn/khieo_house_zh.wav"
     },
     "facts": {
       "th": ["เรือนชุดแรก 3 หลัง", "ต้นไม้ที่ทรงปลูกรอบวัง"],
@@ -298,7 +298,7 @@
       "zh": "巴迪塔·查克拉潘亲王的住所，人称\"坦彭屋\"。这是一座两层灰色木屋，底层为砖砌，有外部楼梯通往二楼，比最早的三座房屋更大。它说明班盖花园宫里不只有王后的寝宫，还有住在附近的王族亲属的房屋。"
     },
     "audio": {
-      "th": "sound/than_peng_house.wav"
+      "th": "sound/than_peng_house.wav", "en": "sound/EN/than_peng_house_en.wav", "zh": "sound/zn/than_peng_house_zh.wav"
     },
     "facts": {
       "th": ["เรือนไม้ 2 ชั้น ชั้นล่างก่ออิฐ", "เรือนของพระประยูรญาติ"],

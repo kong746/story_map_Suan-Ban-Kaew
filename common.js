@@ -264,17 +264,42 @@ function speak(s){
   a.play().catch(e => { if (e && e.name === "AbortError") return; fail(); });
 }
 const VOICE_LANG = { th:"th-TH", en:"en-US", zh:"zh-CN" };
+// best phone voice for the language. Chinese voices are reported in many ways: zh-CN, zh_CN, cmn-CN, cmn-Hans-CN …
+// Mandarin (mainland) first, then Taiwan; Cantonese (zh-HK / yue) only as a last resort — the text is Mandarin
+function pickVoice(voices){
+  const L = v => (v.lang || "").replace(/_/g, "-").toLowerCase();
+  if (lang !== "zh") return voices.find(v => L(v).startsWith(VOICE_LANG[lang].slice(0, 2)));
+  const zh = voices.filter(v => /^(zh|cmn|yue)\b/.test(L(v)));
+  const rank = v => { const l = L(v);
+    return /hk|yue|cantonese/.test(l + " " + v.name.toLowerCase()) ? 3 : /tw|hant/.test(l) ? 2 : /cn|hans|^cmn$|^zh$/.test(l) ? 0 : 1; };
+  return zh.sort((a, b) => rank(a) - rank(b) || (b.localService === true) - (a.localService === true))[0];
+}
 function speakTTS(s){
   if (!("speechSynthesis" in window)) { setPlaying(false); audioNote(t("noVoice")); return; }
-  const voices = speechSynthesis.getVoices();
-  const voice = voices.find(v => v.lang.replace("_","-").toLowerCase().startsWith(VOICE_LANG[lang].slice(0,2)));
-  if (voices.length && !voice) { setPlaying(false); audioNote(t("noVoice")); return; }
+  const voice = pickVoice(speechSynthesis.getVoices());
   speechSynthesis.cancel();
   const my = playSeq;
-  const u = new SpeechSynthesisUtterance(pick(s.title) + ". " + pick(s.text));
-  u.lang = VOICE_LANG[lang]; if (voice) u.voice = voice; u.rate = 0.95;
-  u.onend = u.onerror = () => { if (my === playSeq) setPlaying(false); };
-  speechSynthesis.speak(u); setPlaying(true);
+  // speak sentence by sentence: some phones (Chrome) cut a long utterance off or never start it
+  // (no look-behind regex: older iPhones cannot parse it and the whole file would fail)
+  const parts = ((pick(s.title) + (lang === "zh" ? "。" : ". ") + pick(s.text)).match(/[^。！？.!?；;]+[。！？.!?；;]*/g) || []).filter(x => x.trim());
+  let i = 0, started = false;
+  const next = () => {
+    if (my !== playSeq) return;
+    if (i >= parts.length) { setPlaying(false); return; }
+    const u = new SpeechSynthesisUtterance(parts[i++]);
+    // no matching voice in the list (or the list is not loaded yet): still try — the phone picks one by u.lang
+    u.lang = voice ? voice.lang.replace(/_/g, "-") : VOICE_LANG[lang]; if (voice) u.voice = voice; u.rate = 0.95;
+    u.onstart = () => { started = true; };
+    u.onend = next;
+    u.onerror = e => {
+      if (my !== playSeq || (e && (e.error === "interrupted" || e.error === "canceled"))) return;
+      setPlaying(false);
+      if (!started) audioNote(t("noVoice"));   // the phone has no voice for this language at all
+    };
+    speechSynthesis.speak(u);
+    if (speechSynthesis.paused) speechSynthesis.resume();   // Chrome sometimes leaves the queue paused after cancel()
+  };
+  next(); setPlaying(true);
 }
 function stopSpeech(){ playSeq++; if (clip){ clip.onended = clip.onerror = null; clip.pause(); clip.removeAttribute("src"); clip.load(); clip = null; } if ("speechSynthesis" in window) speechSynthesis.cancel(); setPlaying(false); }
 function setPlaying(on){
