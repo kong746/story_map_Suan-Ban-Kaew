@@ -244,33 +244,39 @@ function swipeToClose(el, oc){
 
 /* audio guide — plays the recorded narration (stops.json "audio") for this language;
    without a recording, reads the stop text aloud with the phone's built-in voice */
-let speaking = false, clip = null;
+let speaking = false, clip = null, playSeq = 0;   // playSeq: every start/stop bumps it, so late callbacks of an old play do nothing
 let audioNote = msg => console.warn(msg);   // a page with a toast sets this to show the message
 // leaving the page / switching to another app or tab: stop the voice (user: don't keep playing)
 document.addEventListener("visibilitychange", () => { if (document.hidden) stopSpeech(); });
 addEventListener("pagehide", stopSpeech);
+addEventListener("blur", () => { if (document.hidden) stopSpeech(); });
 function speak(s){
+  stopSpeech();
   const src = s.audio && s.audio[lang];
   if (!src) return speakTTS(s);
-  stopSpeech();
-  clip = new Audio(src);
-  clip.onended = () => setPlaying(false);
-  clip.onerror = () => { clip = null; speakTTS(s); };   // file missing → fall back to the phone voice
-  clip.play().then(() => setPlaying(true), () => { clip = null; speakTTS(s); });
+  const my = ++playSeq, a = clip = new Audio(src);
+  setPlaying(true);   // show "stop" at once, while the file is still loading — a second tap stops it
+  // file missing → the phone voice; but only if this play was not stopped in the meantime
+  // (pausing a play that is still loading rejects play() — that must NOT start the phone voice)
+  const fail = () => { if (my !== playSeq) return; clip = null; speakTTS(s); };
+  a.onended = () => { if (my === playSeq) setPlaying(false); };
+  a.onerror = fail;
+  a.play().catch(e => { if (e && e.name === "AbortError") return; fail(); });
 }
 const VOICE_LANG = { th:"th-TH", en:"en-US", zh:"zh-CN" };
 function speakTTS(s){
-  if (!("speechSynthesis" in window)) { audioNote(t("noVoice")); return; }
+  if (!("speechSynthesis" in window)) { setPlaying(false); audioNote(t("noVoice")); return; }
   const voices = speechSynthesis.getVoices();
   const voice = voices.find(v => v.lang.replace("_","-").toLowerCase().startsWith(VOICE_LANG[lang].slice(0,2)));
-  if (voices.length && !voice) { audioNote(t("noVoice")); return; }
+  if (voices.length && !voice) { setPlaying(false); audioNote(t("noVoice")); return; }
   speechSynthesis.cancel();
+  const my = playSeq;
   const u = new SpeechSynthesisUtterance(pick(s.title) + ". " + pick(s.text));
   u.lang = VOICE_LANG[lang]; if (voice) u.voice = voice; u.rate = 0.95;
-  u.onend = u.onerror = () => setPlaying(false);
+  u.onend = u.onerror = () => { if (my === playSeq) setPlaying(false); };
   speechSynthesis.speak(u); setPlaying(true);
 }
-function stopSpeech(){ if (clip){ clip.onended = clip.onerror = null; clip.pause(); clip = null; } if ("speechSynthesis" in window) speechSynthesis.cancel(); setPlaying(false); }
+function stopSpeech(){ playSeq++; if (clip){ clip.onended = clip.onerror = null; clip.pause(); clip.removeAttribute("src"); clip.load(); clip = null; } if ("speechSynthesis" in window) speechSynthesis.cancel(); setPlaying(false); }
 function setPlaying(on){
   speaking = on;
   const a = $("#audio"); if (!a) return;
