@@ -51,7 +51,7 @@
     "id": "monument",
     "lat": 12.664391,
     "lng": 102.097133,
-    "radius": 70,
+    "radius": 40,
     "img": "images/02-monument.jpg",
     "tone": "#FCEAF0",
     "kicker": {

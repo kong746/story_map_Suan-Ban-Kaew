@@ -9,7 +9,7 @@
   "config": {
     "walkSpeedKmh": 4.5,
     "kcalPerKm": 65,
-    "arriveRadius": 50,
+    "arriveRadius": 20,
     "startRadius": 40,
     "guideShowMeters": 50,
     "approachShowMeters": 60,

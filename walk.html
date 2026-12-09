@@ -363,7 +363,7 @@ const S = {
   mode: "idle",          // idle | running | paused | finished
   source: null,          // gps | sim | drag
   pos: null, snap: null, walked: 0, elapsed: 0, runSince: 0, lastCounted: null,
-  visited: new Set(store.get("visited", [])), started: store.get("started", false), parked: (v => v === true ? "palace" : v || false)(store.get("parked", false)), walkMode: store.get("walkMode", null), target: null, targetManual: false, heading: null, moveHeading: null, follow: true, headingUp: false
+  visited: new Set(store.get("visited", [])), started: store.get("started", false), parked: (v => v === true ? "palace" : v || false)(store.get("parked", false)), walkMode: store.get("walkMode", null), askedMode: store.get("askedMode", false), target: null, targetManual: false, heading: null, moveHeading: null, follow: true, headingUp: false
 };
 
 /* ---------- map ---------- */
@@ -397,7 +397,14 @@ function updateOutside(ll, acc){
   // a vague first fix must not count as outside; once outside, come clearly in before switching back (no flicker at the edge)
   const d = Math.min(...paths.map(p => offPath(ll, p))) - Math.min(acc || 0, 1000), lim = CONFIG.campusMeters || 200;
   const was = outside;
-  outside = d > (was ? lim - 50 : lim);
+  let inside = d <= (was ? lim - 50 : lim);
+  // navigating with the blue line: keep it until our own line takes over (a gate way shows within
+  // approachShowMeters) or the gate is reached — else there was a gap of ~150 m with no line before the gate
+  if (was && inside && navWant && outR){
+    const nearWay = Math.min(...APPROACHES.map(a => offPath(ll, a.path))) <= (CONFIG.approachShowMeters || 60);
+    if (!nearWay && dist(ll, [outR.gate.lat, outR.gate.lng]) > 40 && outR.left > 40) inside = false;
+  }
+  outside = !inside;
   if (was && !outside) toast(t("inCampus"));
   if (!outside){ clearOut(); if (navModalOn) navM.hide(); } else followOut(ll, acc);
 }
@@ -773,7 +780,7 @@ function onPosition(lat, lng, acc, gpsHeading){
   // within that part, prefer the stretch near where we were (the route also passes close to itself)
   // once you have reached a parking (the palace parking or the golf parking) you came by car / are done with the gate:
   // the gate ways stay hidden from then on, even when you walk off along them (until a new walk starts)
-  // (10 m — golfParkMeters — not arriveRadius (now 50 for the stamps): the gate-1 way passes only ~19 m from the golf parking)
+  // (10 m — golfParkMeters — not arriveRadius (now 20 for the stamps): the gate-1 way passes only ~19 m from the golf parking)
   // the golf parking turns on its own way to the palace (see pickApproach)
   if (S.parked !== "palace"){
     const p = atParking(ll, acc) ? "palace"
@@ -803,6 +810,7 @@ function onPosition(lat, lng, acc, gpsHeading){
     }
     checkArrivals(ll);
   }
+  parkingWatch();
   if (S.zoomOnFix && S.follow){ map.setView(ll, S.zoomOnFix); S.zoomOnFix = 0; }
   else if (S.follow) map.panTo(ll, { animate:true });
   render();
@@ -812,6 +820,32 @@ const inTour = () => S.started || S.visited.size > 0;
 // the parking is a whole lot, not a point: count it from config.startRadius away, plus some of the GPS error
 // (real GPS only — sim / dragging report acc 5). With only 10 m you could stand by your car and never "arrive".
 const atParking = (ll, acc) => !!START && dist(ll, [START.lat, START.lng]) <= (CONFIG.startRadius || 40) + (S.source === "gps" ? Math.min(acc || 0, 25) : 0);
+// at the palace parking → wait 3 s (the GPS settles, you get out of the car), still there → start the tour and ask guided / free.
+// Runs on every position, whether or not the walk was started with the button (GPS can also be on from
+// "take me there" or the golf button) — before, the question only came while the walk was running, so it could stay away.
+let parkAskT = null;
+function atParkNow(){
+  if (!S.pos) return false;
+  const ll = [S.pos.lat, S.pos.lng];
+  const passed = !inTour() && S.snap && S.snap.off <= CONFIG.offRouteMeters && S.snap.along >= APPROACH_LEN - 10;
+  return atParking(ll, S.pos.acc) || passed;
+}
+function parkingWatch(){
+  if (S.askedMode || (inTour() && S.walkMode) || S.mode === "finished") { clearTimeout(parkAskT); parkAskT = null; return; }
+  if (!atParkNow()) { clearTimeout(parkAskT); parkAskT = null; return; }
+  if (parkAskT) return;
+  parkAskT = setTimeout(() => {
+    parkAskT = null;
+    if (S.askedMode || !atParkNow()) return;
+    if (document.querySelector(".modal.show")) { parkingWatch(); return; }   // another question is open: ask when it is closed
+    if (S.mode === "idle") beginRun(); else if (S.mode === "paused") resumeRun();
+    S.parked = "palace"; store.set("parked", "palace");
+    if (!S.started){ S.started = true; store.set("started", true); S.snap = snapToRoute([S.pos.lat, S.pos.lng], APPROACH_SEGS); }
+    S.askedMode = true; store.set("askedMode", true);
+    toast(t("tourBegins")); if (navigator.vibrate) navigator.vibrate([200,100,200]);
+    render(); askWalkMode();
+  }, 3000);
+}
 function checkArrivals(ll){
   // step 1 ends at the parking (tour start) — not a stop, no stamp
   if (!inTour()){
@@ -819,10 +853,10 @@ function checkArrivals(ll){
     const passed = S.snap && S.snap.off <= CONFIG.offRouteMeters && S.snap.along >= APPROACH_LEN - 10;
     // reaching any stop also starts the tour (someone may skip the parking)
     const atStop = STOPS.some(s => dist(ll, [s.lat,s.lng]) <= s.radius);
-    if (!atStart && !passed && !atStop) return;
+    // at the parking: parkingWatch() starts the tour 3 s later and asks guided / free
+    if (!atStop) return;
     S.started = true; store.set("started", true); S.snap = snapToRoute(ll, APPROACH_SEGS);   // from now on snap to the tour part only
-    if (atStop){ if (!S.walkMode) setWalkMode("free", true); }
-    else { toast(t("tourBegins")); if (navigator.vibrate) navigator.vibrate([200,100,200]); askWalkMode(); }
+    if (!S.walkMode) setWalkMode("free", true);
   }
   // the tour has no fixed order: any stop counts as soon as you are close to it
   STOPS.forEach((s,i) => {
@@ -956,7 +990,7 @@ let tick = null;
 function beginRun(){
   S.mode = "running"; S.walked = 0; S.elapsed = 0; S.runSince = Date.now(); S.lastCounted = null;
   S.visited = new Set(); store.set("visited", []); S.started = false; store.set("started", false); S.parked = false; store.set("parked", false);
-  S.walkMode = null; store.set("walkMode", null); S.target = null; S.targetManual = false;
+  S.walkMode = null; store.set("walkMode", null); S.askedMode = false; store.set("askedMode", false); S.target = null; S.targetManual = false;
   clearInterval(tick); tick = setInterval(render, 1000); keepAwake(true);
 }
 function pauseRun(){ S.elapsed += Date.now() - S.runSince; S.mode = "paused"; if (S.source === "sim") stopSim(); keepAwake(false); }
@@ -1139,7 +1173,7 @@ $("#bShare").onclick = async () => {
 };
 $("#bAgain").onclick = () => {
   // walk again → straight back to the map and start walking (location was already allowed)
-  $("#summary").hidden = true; S.mode = "idle"; S.walked = 0; S.elapsed = 0; S.visited = new Set(); store.set("visited", []); S.started = false; store.set("started", false); S.parked = false; store.set("parked", false);
+  $("#summary").hidden = true; S.askedMode = false; store.set("askedMode", false); S.mode = "idle"; S.walked = 0; S.elapsed = 0; S.visited = new Set(); store.set("visited", []); S.started = false; store.set("started", false); S.parked = false; store.set("parked", false);
   ready.hidden = true; goGps();
 };
 
