@@ -206,3 +206,100 @@ const STAMP_ART = {
   penghouse:   '<path d="M4 34h32M8 34V20l12-10 12 10v14M16 34v-8h8v8M14 22h4v3h-4zM22 22h4v3h-4z"/>'
 };
 const stampArt = (s, size = 40) => `<svg width="${size}" height="${size}" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STAMP_ART[s.id] || '<path d="M20 34s-10-8.5-10-16a10 10 0 0 1 20 0c0 7.5-10 16-10 16z"/><circle cx="20" cy="18" r="3.5"/>'}</svg>`;
+
+/* swipe a sheet down from anywhere on it to close it (once its content is scrolled to the top) */
+function swipeToClose(el, oc){
+  const body = el.querySelector(".offcanvas-body");
+  let y0 = null, t0 = 0, dy = 0, dragging = false;
+  el.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1) { y0 = null; return; }
+    y0 = e.touches[0].clientY; t0 = Date.now(); dy = 0; dragging = false;
+  }, { passive: true });
+  el.addEventListener("touchmove", e => {
+    if (y0 === null) return;
+    dy = e.touches[0].clientY - y0;
+    if (!dragging){
+      // only take over when pulling down and the text is already at the top; otherwise it's normal scrolling
+      if (dy < 8) { if (dy < -8) y0 = null; return; }
+      if (body.scrollTop > 0) { y0 = null; return; }
+      dragging = true; el.style.transition = "none";
+    }
+    e.preventDefault();
+    el.style.transform = `translateY(${Math.max(0, dy)}px)`;
+  }, { passive: false });
+  const end = () => {
+    if (y0 === null) return;
+    y0 = null;
+    if (!dragging) return;
+    dragging = false;
+    const fast = dy / Math.max(1, Date.now() - t0) > .5;          // a quick flick also closes
+    el.style.transition = "transform .25s ease-out";
+    if (dy > 110 || (fast && dy > 40)) { el.style.transform = "translateY(100%)"; oc.hide(); }
+    else el.style.transform = "";
+  };
+  el.addEventListener("touchend", end);
+  el.addEventListener("touchcancel", end);
+  el.addEventListener("hidden.bs.offcanvas", () => { el.style.transform = ""; el.style.transition = ""; });
+}
+
+/* audio guide — plays the recorded narration (stops.json "audio") for this language;
+   without a recording, reads the stop text aloud with the phone's built-in voice */
+let speaking = false, clip = null;
+let audioNote = msg => console.warn(msg);   // a page with a toast sets this to show the message
+// leaving the page / switching to another app or tab: stop the voice (user: don't keep playing)
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopSpeech(); });
+addEventListener("pagehide", stopSpeech);
+function speak(s){
+  const src = s.audio && s.audio[lang];
+  if (!src) return speakTTS(s);
+  stopSpeech();
+  clip = new Audio(src);
+  clip.onended = () => setPlaying(false);
+  clip.onerror = () => { clip = null; speakTTS(s); };   // file missing → fall back to the phone voice
+  clip.play().then(() => setPlaying(true), () => { clip = null; speakTTS(s); });
+}
+const VOICE_LANG = { th:"th-TH", en:"en-US", zh:"zh-CN" };
+function speakTTS(s){
+  if (!("speechSynthesis" in window)) { audioNote(t("noVoice")); return; }
+  const voices = speechSynthesis.getVoices();
+  const voice = voices.find(v => v.lang.replace("_","-").toLowerCase().startsWith(VOICE_LANG[lang].slice(0,2)));
+  if (voices.length && !voice) { audioNote(t("noVoice")); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(pick(s.title) + ". " + pick(s.text));
+  u.lang = VOICE_LANG[lang]; if (voice) u.voice = voice; u.rate = 0.95;
+  u.onend = u.onerror = () => setPlaying(false);
+  speechSynthesis.speak(u); setPlaying(true);
+}
+function stopSpeech(){ if (clip){ clip.onended = clip.onerror = null; clip.pause(); clip = null; } if ("speechSynthesis" in window) speechSynthesis.cancel(); setPlaying(false); }
+function setPlaying(on){
+  speaking = on;
+  const a = $("#audio"); if (!a) return;
+  a.classList.toggle("playing", on);
+  $("#bPlay").innerHTML = icon(on ? "stop" : "play", 20);
+  $("#playLbl").textContent = on ? t("stopListen") : t("listen");
+}
+
+/* ---------- stop sheet content: shared by index.html (story only) and walk.html (with map buttons) ----------
+   head = HTML for the top row, extra = HTML under the text, stampHTML = the "arrived" stamp (walk only) */
+function stopSheetHTML(s, { head = "", extra = "", stampHTML = "" } = {}){
+  return `
+      <div class="grab"></div>
+      <div class="tw-flex tw-justify-between tw-items-center">${head}</div>
+      <div class="tw-relative tw-mx-2 tw-mt-6 tw-mb-2 tilt-r">
+        <span class="tape" style="top:-12px;left:16px;transform:rotate(-8deg)"></span>
+        <span class="tape g" style="top:-10px;right:12px;width:70px;transform:rotate(7deg)"></span>
+        <div class="polaroid">${photoHTML(s, "stop-photo")}<div class="cap">${esc(pick(s.title).split(" · ")[0])}</div></div>
+        ${stampHTML}
+      </div>
+      <div class="kicker tw-mt-6">${esc(pick(s.kicker))}</div>
+      <h2 class="t-h1 tw-mb-3" id="stopTitle" style="color:var(--forest-dark)">${esc(pick(s.title))}</h2>
+      <div class="audio tw-mb-3" id="audio">
+        <button type="button" class="play" id="bPlay" aria-label="${esc(t("listen"))}">${icon("play", 20)}</button>
+        <div class="tw-flex-1"><div class="t-h3" id="playLbl">${esc(t("listen"))}</div><div class="wave">${"<i></i>".repeat(28)}</div></div>
+        <span class="t-small" style="color:var(--pink)">${LANGS.find(l => l[0] === lang)[1]}</span>
+      </div>
+      <p class="t-body tw-mb-3">${esc(pick(s.text))}</p>
+      <div class="tw-flex tw-flex-wrap tw-gap-2 tw-mb-4">${(pick(s.facts)||[]).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div>
+      ${s.photoTip ? `<div class="note tw-mx-1 tw-mb-5" style="transform:rotate(-1deg)">📷 ${esc(pick(s.photoTip))}</div>` : ""}
+      ${extra}`;
+}

@@ -155,3 +155,19 @@ a { color: var(--forest); }
 /* timeline photos as tiny polaroids */
 .tl .photo { border: 4px solid var(--card); border-bottom-width: 9px; border-radius: 3px; box-shadow: 0 3px 8px rgba(40,30,20,.15); transform: rotate(-3deg); }
 .tl li:nth-child(even) .photo { transform: rotate(2.5deg); }
+
+/* ---------- stop sheet (Bootstrap offcanvas) + audio guide: shared by index.html and walk.html ---------- */
+.sheet.offcanvas-bottom { height: auto; max-height: 90vh; max-width: 560px; margin: 0 auto; border: 0; border-radius: 28px 28px 0 0; background: var(--card); }
+.sheet .offcanvas-body { padding: 8px 20px max(22px, env(safe-area-inset-bottom)); }
+.sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 6px auto 14px; }
+.stop-photo { aspect-ratio: 4 / 3; border-radius: 2px; }
+.mapbtn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: var(--card); color: var(--forest-dark);
+  border-radius: 999px; padding: 7px 14px 7px 10px; font: 600 .85rem/1.3 var(--f-body); box-shadow: 0 3px 10px rgba(40,30,20,.14); }
+.audio { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 999px; background: var(--blossom-soft); }
+.audio .play { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--pink); color: #fff; display: grid; place-items: center; flex: none; }
+.wave { display: flex; align-items: center; gap: 3px; height: 16px; }
+.wave i { width: 3px; border-radius: 2px; background: var(--blossom); height: 30%; }
+.wave i:nth-child(3n) { height: 70%; } .wave i:nth-child(4n+1) { height: 100%; } .wave i:nth-child(5n+2) { height: 50%; }
+.audio.playing .wave i { background: var(--pink); animation: bounce .9s ease-in-out infinite; }
+.audio.playing .wave i:nth-child(2n) { animation-delay: .15s; } .audio.playing .wave i:nth-child(3n) { animation-delay: .3s; }
+@keyframes bounce { 50% { transform: scaleY(.35); } }
