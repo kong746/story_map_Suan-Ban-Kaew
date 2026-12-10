@@ -4,22 +4,6 @@
       "th": "เส้นทางสู่สวนบ้านแก้ว",
       "en": "The Path to Suan Ban Kaew",
       "zh": "班盖花园漫步之路"
-    },
-    "ortho": {
-      "url": "tiles/ortho/{z}/{x}/{y}.webp",
-      "bounds": [
-        [
-          12.6583589,
-          102.0930608
-        ],
-        [
-          12.6674675,
-          102.111987
-        ]
-      ],
-      "minZoom": 14,
-      "maxNativeZoom": 22,
-      "attribution": "ภาพถ่ายทางอากาศ (ortho) 12 พ.ค. 2569"
     }
   },
   "config": {
