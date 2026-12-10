@@ -9,7 +9,7 @@
    ACTIVITIES, FACILITIES, VISIT → โหลดสคริปต์ใน data-load ตามลำดับ → แล้วค่อยรันโค้ดของหน้า
 
    ⚠ fetch ไฟล์ JSON ไม่ได้ถ้าเปิดแบบ double-click (file://) ต้องเปิดผ่านเซิร์ฟเวอร์
-     เช่น GitHub Pages หรือ `npx serve` / `python -m http.server` ในโฟลเดอร์นี้
+     เช่น Vercel หรือ `npx serve` / `python -m http.server` ในโฟลเดอร์นี้
    ===================================================================== */
 window.BK_READY = (function(){
   const me = document.currentScript;
@@ -34,7 +34,7 @@ window.BK_READY = (function(){
       const box = document.createElement("div");
       box.style.cssText = "position:fixed;inset:auto 12px 12px 12px;z-index:99999;padding:14px 16px;border-radius:14px;background:#C24F7C;color:#fff;font:15px/1.5 sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25)";
       box.textContent = location.protocol === "file:"
-        ? "โหลดข้อมูลไม่ได้: เปิดไฟล์แบบ double-click (file://) อ่าน JSON ไม่ได้ — ให้เปิดผ่านเซิร์ฟเวอร์ เช่น GitHub Pages หรือ python -m http.server"
+        ? "โหลดข้อมูลไม่ได้: เปิดไฟล์แบบ double-click (file://) อ่าน JSON ไม่ได้ — ให้เปิดผ่านเซิร์ฟเวอร์ เช่น Vercel หรือ python -m http.server"
         : "โหลดข้อมูลไม่ได้: " + err.message;
       document.body.appendChild(box);
     };
