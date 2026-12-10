@@ -374,17 +374,17 @@ const miniOffset = () => Math.max(0, panelEl.offsetHeight - PEEK);
 function placePanel(){ if (!panelEl.classList.contains("dragging")) panelEl.style.transform = panelEl.classList.contains("mini") ? `translateY(${miniOffset()}px)` : ""; }
 const panelPad = () => [0, panelEl.offsetHeight + 10];
 // rotate:true comes from leaflet-rotate — lets the map turn so the way you face is up
-const map = L.map("map", { maxZoom:21, zoomControl:false, attributionControl:true, rotate:true, bearing:0, rotateControl:false, touchRotate:false, shiftKeyRotate:false });
+const map = L.map("map", { maxZoom:22, zoomControl:false, attributionControl:true, rotate:true, bearing:0, rotateControl:false, touchRotate:false, shiftKeyRotate:false });
 const bearingNow = () => (map.getBearing ? map.getBearing() : 0);
 map.fitBounds(L.latLngBounds(TOUR_ROUTE.concat(...APPROACHES.map(a => a.path))), { paddingTopLeft:[20, 90], paddingBottomRight: panelPad() });
 const layers = {
-  map: L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:21, maxNativeZoom:19, attribution:"© OpenStreetMap" }),
+  map: L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:22, maxNativeZoom:19, attribution:"© OpenStreetMap" }),
   // satellite = Esri everywhere + our own orthophoto tiles (site.json site.ortho) on top inside the campus
-  sat: L.layerGroup([L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom:21, maxNativeZoom:19, zIndex:1, attribution:"Imagery © Esri" })])
+  sat: L.layerGroup([L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom:22, maxNativeZoom:19, zIndex:1, attribution:"Imagery © Esri" })])
 };
 if (SITE.ortho) {
   const o = SITE.ortho;
-  layers.sat.addLayer(L.tileLayer(o.url, { bounds: L.latLngBounds(o.bounds), minZoom: o.minZoom, maxNativeZoom: o.maxNativeZoom, maxZoom:21, zIndex:2, attribution: o.attribution }));
+  layers.sat.addLayer(L.tileLayer(o.url, { bounds: L.latLngBounds(o.bounds), minZoom: o.minZoom, maxNativeZoom: o.maxNativeZoom, maxZoom:22, zIndex:2, attribution: o.attribution }));
 }
 let layer = "map"; layers.map.addTo(map);
 
